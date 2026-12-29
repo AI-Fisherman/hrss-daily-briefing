@@ -1,26 +1,26 @@
 {
   "target_date": "2026-12-28",
-  "generated_at": "2026-12-29T19:11:38.452243+08:00",
+  "generated_at": "2026-12-29T19:58:58.930393+08:00",
   "title": "全国人社动态与AI赋能早报（2026-12-28）",
   "used_llm": true,
   "llm_provider": "gemini:gemini-helium",
   "stats": {
     "configured_official_channels": 58,
-    "raw_collected": 794,
+    "raw_collected": 774,
     "channel_counts": {
-      "google_news": 162,
+      "google_news": 165,
       "bing_news": 0,
-      "official_web_index": 137,
-      "official_web": 470,
-      "official_mobile": 25
+      "official_web_index": 136,
+      "official_web": 450,
+      "official_mobile": 23
     },
-    "primary_window_count": 78,
+    "primary_window_count": 84,
     "selected_count": 35,
     "used_expanded_window": false,
-    "ai_cases_count": 2,
-    "policies_count": 12,
+    "ai_cases_count": 3,
+    "policies_count": 11,
     "practices_count": 21,
-    "web_official_count": 29,
+    "web_official_count": 28,
     "mobile_official_count": 2,
     "regions_covered": [
       "上海市",
@@ -37,6 +37,7 @@
       "深圳市",
       "湖南省",
       "苏州市",
+      "西安市",
       "西藏自治区",
       "青岛市",
       "黑龙江省"
@@ -80,6 +81,26 @@
       ],
       "matched_domain_terms": [
         "招聘会"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "美国多州因AI进入紧急状态，金融、社保系统遭AI疯狂攻击",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzeTZjQWZjVXQxSTJwN1EybV9DVHd2SzRIRkVDWkdXcHFSZ1A3Y2N3aTR3LUMwb25sbHRaZk5FY0RvT2htam4teEo3eGw0M0EyTWhQZTlR?oc=5",
+      "source": "QQ News",
+      "published_at": "2026-12-28T15:50:16+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "ai_cases",
+      "score": 81.0,
+      "matched_ai_terms": [
+        "AI"
+      ],
+      "matched_domain_terms": [
+        "社保"
       ],
       "is_expanded_window": false
     },
@@ -128,7 +149,7 @@
       "source": "西藏自治区人力资源和社会保障厅",
       "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
-      "content_excerpt": "",
+      "content_excerpt": "各市地人力资源和社会保障局、财政局、总工会（办事处），自治区相关单位：现将《西藏自治区职业技能竞赛管理办法》印发给你们，请结合实际贯彻执行。 第一条 为深入贯彻习近平总书记关于技能人才工作的重要指示精神，健全职业技能竞赛体系，规范我区职业技能竞赛活动，完善高技能人才培养选拔机制，加强高技能人才队伍建设，根据《中共中央办公厅 国务院办公厅印发<关于加强新时代高技能人才队伍建设的意见>的通知》（中办发〔2022〕58号）《人力资源社会保障部 财政部关于实施“技能照亮前程”培训行动的通知》（人社部发〔2025〕10号）精神，结合我区实际，制定本办法。 第二条 本办法所称职业技能竞赛，依据国家职业技能标准、行业规范或特定职业（工种）技能要求，结合我区经济社会发展对高技能人才的需求，有组织开展的职业技能竞技活动。竞赛重点突出具有国家职业技能标准的职业，兼顾符合自治区产业发展的地方特色职业（工种）。 第三条 职业技能竞赛经费来源包括财政资金，主办、承办及协办等单位出资，企事业单位提供的冠名、广告宣传等资金，社会赞助、捐赠等其他资金。 第四条 人力资源社会保障部门统筹规划和规范职业技能竞赛工作，对职",
       "channel": "official_web",
       "region": "西藏自治区",
       "source_type": "web",
@@ -256,14 +277,14 @@
       "is_expanded_window": false
     },
     {
-      "title": "坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六",
-      "url": "https://hrss.hlj.gov.cn/hrss/c111735/202612/c00_32008385.shtml",
-      "source": "黑龙江省人力资源和社会保障厅",
+      "title": "江苏省政府党组会议和常务会议召开",
+      "url": "https://mp.weixin.qq.com/s/ZNk2CBd6liQ_yvFLDdCRoA",
+      "source": "江苏省人力资源和社会保障厅",
       "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
-      "content_excerpt": "新华社北京12月25日电 题：坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六 日前召开的中央经济工作会议，将“统筹近中远期问题”列为做好明年经济工作要把握好的重大问题之一，提出“要一体贯通落实年度计划、五年规划和长期战略”。 这一部署既有深层次战略考量，也有现实针对性，体现了对发展规律的深刻把握，蕴含着我们党领导经济工作的重要方法论。 当前，我国经济运行出现许多新变化，国际形势演变深刻影响国内发展，国内稳增长、促转型、优结构等多重任务叠加交织。形势越复杂，越要树立立足长周期的系统观念，坚持近中远期一体贯通谋划发展。 饱含抓当下、谋长远的辩证思维，承载接续奋斗、久久为功的治理逻辑，近中远三者并非时序上的简单排列，而是环环相扣的有机整体。立足近期，稳定经济增长，为转型发展筑牢根基；瞄准中期，推动结构转型，为持续增长积蓄势能；胸怀远期，主动引领未来，擘划长远蓝图，推动中国式现代化行稳致远。",
+      "content_excerpt": "",
       "channel": "official_web",
-      "region": "黑龙江省",
+      "region": "江苏省",
       "source_type": "web",
       "category": "policies",
       "score": 45.0,
@@ -275,14 +296,14 @@
       "is_expanded_window": false
     },
     {
-      "title": "江苏省政府党组会议和常务会议召开",
-      "url": "https://mp.weixin.qq.com/s/ZNk2CBd6liQ_yvFLDdCRoA",
-      "source": "江苏省人力资源和社会保障厅",
+      "title": "坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六",
+      "url": "https://hrss.hlj.gov.cn/hrss/c111735/202612/c00_32008385.shtml",
+      "source": "黑龙江省人力资源和社会保障厅",
       "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
       "content_excerpt": "",
       "channel": "official_web",
-      "region": "江苏省",
+      "region": "黑龙江省",
       "source_type": "web",
       "category": "policies",
       "score": 45.0,
@@ -311,6 +332,26 @@
         "社会保障",
         "养老保险",
         "灵活就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "西安市灞桥区：零工驿站牵线 招聘高效破局",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VcEJSc0hITkJpRnpuUExSX2ktR0NsdDJSOGotWU1XYkVHd2RjbllWQkNXOVpZS2Rydkk5TDVReEhIYTdhLW5TZEFJNGJ4MEtnd3NIb01qLU9ybFpicVdyNTJNNVBHSVlwNjZqS0ZzV2xKQQ?oc=5",
+      "source": "陕西省人力资源和社会保障厅",
+      "published_at": "2026-12-28T11:14:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "西安市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 57.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障",
+        "零工驿站"
       ],
       "is_expanded_window": false
     },
@@ -395,9 +436,9 @@
     },
     {
       "title": "详情 - 青岛市人力资源和社会保障局",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQ1p1MmtoWHAtUFpaNUxTelh3cy1iVWp1NEpmNVpCUU9fbUc3Yk9pdUV1ajR2NURfd0xOZEo4cXA4cC1rUnQ2U09LZlNRYUttY1VSUW04VVpkLUZJLUk4ZTNfekRfZmM5cE1DMVpzLTZFc1Bxb25NWks0aFlrUkVSYkFKRQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONUhhQjNjNk94bU1SZ0oybTZLQnlrRF9oZDUzUmVfcGl1NWNQX3E1bmtscjZjQUx4TVAwcGxCTlhvZkJkdXJaQmFWSnNWRkFZYllzME5TNlFtR0E2ZHExSkxpWlVWM1h4MHBpc3MtSmwzMm5HaDBXUnNIcTI4VXZXaDJaUQ?oc=5",
       "source": "青岛市人力资源和社会保障局",
-      "published_at": "2026-12-28T19:53:21+08:00",
+      "published_at": "2026-12-28T19:58:06+08:00",
       "snippet": "详情 青岛市人力资源和社会保障局",
       "content_excerpt": "",
       "channel": "official_web_index",
@@ -660,43 +701,6 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5EUjhiQmFlVndmeUhEOUhkQjZqOFNPTkExYXhORHJBVk5vTzBsQXdiLTF2YjVrRHQ4MUZDWWhxWjJmYWlrQ055cVVhNUxEYzFoSUNFZGxCYklmZkE3WEppcUtCSGZCWG1ITUNoVHk1cw?oc=5",
       "source": "广东省人力资源和社会保障局",
       "published_at": "2026-12-28T18:21:17+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "养老福利直达，暖心服务到家！雄安这三项养老补贴别错过",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ0JpYjNTb29JZDdHWV9yVVd2NjZhWnl2aUZ0M3RremZsQTB1a1ViUUhKbEs1VTc3eEMwanZHdU9uWEFYcjhTTjB1WU5ZYmw4Sk9hZHYtYkttUHZFdXhITDZtd0pSR2MyZlAtVTN6NGFybXFycTdSMllxaXI2QVdwSw?oc=5",
-      "source": "中国雄安官网",
-      "published_at": "2026-12-28T17:26:28+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "policies",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人社"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "试用期因个人原因辞职，要付违约金吗？答案看这儿",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKYmRvYmNVZHdvRGwxRG40MUVfR0c0VmFWZWFYX2hINGdNMDYwbkY1cThubjNCRkxVVTZheWkySFBzOGo5RTNCd2NydWFESDJmeGhuNUVVam9xODgyX20ycVVWc3Z0Q0EzODQxTVFIS2p2WkxKTVE?oc=5",
-      "source": "辽宁省人力资源和社会保障厅",
-      "published_at": "2026-12-28T16:50:04+08:00",
       "snippet": "",
       "content_excerpt": "",
       "channel": "official_web_index",
