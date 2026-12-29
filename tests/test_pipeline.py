@@ -242,6 +242,54 @@ class PipelineTestCase(unittest.TestCase):
             self.assertEqual(cfg["provider"], "gemini")
             self.assertEqual(cfg["model"], "gemini-helium")
 
+    def test_send_email_tolerates_qq_quit_disconnect_and_falls_back_to_587(self) -> None:
+        import smtplib
+        from unittest.mock import MagicMock, patch
+        from src.notifier import send_email
+
+        report = BriefingReport(
+            target_date=date(2026, 12, 28),
+            generated_at=datetime(2026, 12, 29, 8, 0, tzinfo=self.tz),
+            title="测试早报",
+            markdown_content="# 测试",
+            items=[],
+            used_llm=False,
+        )
+
+        # 场景 1：QQ 邮箱 sendmail 成功后在 quit() 断开连接，应视为成功
+        mock_ssl = MagicMock()
+        mock_ssl.sendmail.return_value = {}
+        mock_ssl.quit.side_effect = smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
+        with patch("src.notifier.smtplib.SMTP_SSL", return_value=mock_ssl):
+            send_email(
+                report=report,
+                recipients=["alice@example.com"],
+                smtp_user="sender@qq.com",
+                smtp_password="auth-code",
+            )
+        mock_ssl.sendmail.assert_called_once()
+
+        # 场景 2：465 SSL 连接阶段断连时，应自动降级到 587 STARTTLS 并投递成功
+        mock_tls = MagicMock()
+        mock_tls.sendmail.return_value = {}
+        with (
+            patch(
+                "src.notifier.smtplib.SMTP_SSL",
+                side_effect=smtplib.SMTPServerDisconnected("Connection unexpectedly closed"),
+            ),
+            patch("src.notifier.smtplib.SMTP", return_value=mock_tls) as smtp_cls,
+            patch("src.notifier.time.sleep"),
+        ):
+            send_email(
+                report=report,
+                recipients=["alice@example.com"],
+                smtp_user="sender@qq.com",
+                smtp_password="auth-code",
+            )
+        smtp_cls.assert_called_once_with("smtp.qq.com", 587, timeout=30)
+        mock_tls.starttls.assert_called_once()
+        mock_tls.sendmail.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

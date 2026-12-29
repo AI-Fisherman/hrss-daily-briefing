@@ -174,6 +174,51 @@ def build_email_message(
     return msg
 
 
+def _deliver_via_smtp(
+    host: str,
+    port: int,
+    use_ssl: bool,
+    smtp_user: str,
+    smtp_password: str,
+    recipients: list[str],
+    raw_message: str,
+) -> None:
+    """执行单次 SMTP 投递；投递成功后忽略服务端提前断开 QUIT 的无害异常（兼容 QQ 邮箱特性）。"""
+    context = ssl.create_default_context()
+    server: smtplib.SMTP | None = None
+    sent = False
+    try:
+        if use_ssl:
+            server = smtplib.SMTP_SSL(host, port, timeout=30, context=context)
+            server.ehlo()
+        else:
+            server = smtplib.SMTP(host, port, timeout=30)
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+
+        logger.info("SMTP 连接建立成功 (%s:%d, ssl=%s)，开始登录认证...", host, port, use_ssl)
+        server.login(smtp_user, smtp_password)
+        logger.info("SMTP 登录认证成功，开始投递邮件...")
+        refused = server.sendmail(smtp_user, recipients, raw_message)
+        if refused:
+            raise RuntimeError(f"部分收件人被拒收: {refused}")
+        sent = True
+        logger.info("SMTP 投递已获服务端接收确认（收件人数量：%d）。", len(recipients))
+    finally:
+        if server is not None:
+            try:
+                server.quit()
+            except Exception as quit_exc:
+                # QQ 邮箱等服务端在 250 OK 后常主动关闭连接导致 QUIT 报错，若已投递成功则视为正常
+                if sent:
+                    logger.debug("邮件已成功投递，忽略退出连接时的服务端断连提示: %s", quit_exc)
+                try:
+                    server.close()
+                except Exception:
+                    pass
+
+
 def send_email(
     report: BriefingReport,
     recipients: list[str],
@@ -184,7 +229,7 @@ def send_email(
     archive_url: str = "",
     from_name: str = "全国人社AI早报",
 ) -> None:
-    """通过 SMTP（SSL/STARTTLS）发送每日人社早报邮件。"""
+    """通过 SMTP（SSL/STARTTLS）发送每日人社早报邮件，支持 465/587 自动回退重试。"""
     if not recipients:
         raise ValueError("收件人邮箱列表为空。")
 
@@ -196,23 +241,48 @@ def send_email(
         archive_url=archive_url,
         from_name=from_name,
     )
+    raw_message = msg.as_string()
 
-    logger.info("正在通过 SMTP (%s:%d, ssl=%s) 发送早报邮件...", host, port, use_ssl)
-    context = ssl.create_default_context()
+    # 构建尝试序列：优先使用配置端口；若未强制固定端口或连接失败，自动在 465(SSL) 与 587(STARTTLS) 间回退
+    attempts: list[tuple[int, bool]] = [(port, use_ssl)]
+    if port == 465:
+        attempts.append((587, False))
+    elif port == 587:
+        attempts.append((465, True))
 
-    if use_ssl:
-        with smtplib.SMTP_SSL(host, port, timeout=25, context=context) as server:
-            server.login(smtp_user, smtp_password)
-            server.sendmail(smtp_user, recipients, msg.as_string())
-    else:
-        with smtplib.SMTP(host, port, timeout=25) as server:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-            server.login(smtp_user, smtp_password)
-            server.sendmail(smtp_user, recipients, msg.as_string())
+    last_exc: Exception | None = None
+    for idx, (try_port, try_ssl) in enumerate(attempts, start=1):
+        try:
+            logger.info(
+                "正在通过 SMTP (%s:%d, ssl=%s) 发送早报邮件（第 %d/%d 次尝试）...",
+                host,
+                try_port,
+                try_ssl,
+                idx,
+                len(attempts),
+            )
+            _deliver_via_smtp(
+                host=host,
+                port=try_port,
+                use_ssl=try_ssl,
+                smtp_user=smtp_user,
+                smtp_password=smtp_password,
+                recipients=recipients,
+                raw_message=raw_message,
+            )
+            logger.info("早报邮件发送成功（收件人数量：%d）。", len(recipients))
+            return
+        except smtplib.SMTPAuthenticationError:
+            # 账号或授权码错误无需重试其他端口，直接提示
+            raise
+        except Exception as exc:
+            last_exc = exc
+            logger.warning("SMTP (%s:%d, ssl=%s) 尝试失败: %s", host, try_port, try_ssl, exc)
+            if idx < len(attempts):
+                time.sleep(1.5)
 
-    logger.info("早报邮件发送成功（收件人数量：%d）。", len(recipients))
+    assert last_exc is not None
+    raise last_exc
 
 
 def split_markdown_by_bytes(text: str, max_bytes: int = 3800) -> list[str]:
