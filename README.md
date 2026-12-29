@@ -43,7 +43,7 @@
 
 | 模型服务 | Secret 名称 | 默认模型 | 说明 |
 | --- | --- | --- | --- |
-| **Google Gemini（推荐）** | `GEMINI_API_KEY` | `gemini-2.5-flash` | Google AI Studio 免费额度充足，海外云访问最快 |
+| **Google Gemini（推荐）** | `GEMINI_API_KEY` | `gemini-helium` | Google AI Studio 免费额度充足，海外云访问最快 |
 | **DeepSeek** | `DEEPSEEK_API_KEY` | `deepseek-chat` | 性价比高，中文政策提炼能力强 |
 | **通义千问（阿里云）** | `DASHSCOPE_API_KEY` | `qwen-plus` | 中文政务语境表现优异 |
 | **任意 OpenAI 兼容接口** | `LLM_API_KEY` | `gpt-4o-mini` | 配合仓库 Variables 中的 `LLM_BASE_URL` 和 `LLM_MODEL` 可接智谱/Kimi/硅基流动等 |

@@ -101,7 +101,7 @@ def _detect_llm_config() -> dict[str, str] | None:
         return {
             "provider": "gemini",
             "api_key": os.environ["GEMINI_API_KEY"].strip(),
-            "model": _env_or_default("GEMINI_MODEL", "gemini-2.5-flash"),
+            "model": _env_or_default("GEMINI_MODEL", "gemini-helium"),
         }
     if (os.getenv("DEEPSEEK_API_KEY") or "").strip():
         return {
@@ -147,24 +147,16 @@ def _call_openai_compatible(cfg: dict[str, str], user_prompt: str) -> str:
 
 
 def _call_gemini(cfg: dict[str, str], user_prompt: str) -> str:
-    model = cfg["model"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    resp = requests.post(
-        url,
-        params={"key": cfg["api_key"]},
-        headers={"Content-Type": "application/json"},
-        json={
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {"temperature": 0.3},
-        },
-        timeout=90,
+    from google import genai
+
+    client = genai.Client(api_key=cfg["api_key"])
+    interaction = client.interactions.create(
+        model=cfg["model"],
+        system_instruction=SYSTEM_PROMPT,
+        input=user_prompt,
+        store=False,
     )
-    resp.raise_for_status()
-    data = resp.json()
-    candidates = data.get("candidates") or []
-    parts = candidates[0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts).strip()
+    return (interaction.output_text or "").strip()
 
 
 def generate_fallback_briefing(

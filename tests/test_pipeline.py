@@ -240,7 +240,7 @@ class PipelineTestCase(unittest.TestCase):
             cfg = _detect_llm_config()
             self.assertIsNotNone(cfg)
             self.assertEqual(cfg["provider"], "gemini")
-            self.assertEqual(cfg["model"], "gemini-2.5-flash")
+            self.assertEqual(cfg["model"], "gemini-helium")
 
 
 if __name__ == "__main__":
