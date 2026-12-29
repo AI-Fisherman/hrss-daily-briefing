@@ -1,44 +1,69 @@
 {
   "target_date": "2026-12-28",
-  "generated_at": "2026-12-29T16:51:01.419859+08:00",
+  "generated_at": "2026-12-29T19:05:55.182688+08:00",
   "title": "全国人社动态与AI赋能早报（2026-12-28）",
   "used_llm": false,
   "llm_provider": "fallback-rules",
   "stats": {
     "configured_official_channels": 58,
-    "raw_collected": 709,
+    "raw_collected": 792,
     "channel_counts": {
-      "google_news": 126,
+      "google_news": 166,
       "bing_news": 0,
-      "official_web_index": 84,
+      "official_web_index": 130,
       "official_web": 470,
-      "official_mobile": 29
+      "official_mobile": 26
     },
-    "primary_window_count": 68,
+    "primary_window_count": 78,
     "selected_count": 35,
     "used_expanded_window": false,
-    "ai_cases_count": 1,
-    "policies_count": 12,
+    "ai_cases_count": 2,
+    "policies_count": 11,
     "practices_count": 22,
     "web_official_count": 29,
-    "mobile_official_count": 1,
+    "mobile_official_count": 2,
     "regions_covered": [
       "上海市",
       "全国",
       "南京市",
+      "安徽省",
       "广东省",
       "广州市",
       "成都市",
       "江苏省",
       "沈阳市",
+      "河南省",
       "济南市",
       "深圳市",
+      "湖南省",
       "苏州市",
+      "西安市",
       "西藏自治区",
+      "青岛市",
       "黑龙江省"
     ]
   },
   "items": [
+    {
+      "title": "上海：沪上首个技能夜校开办9个月火爆依旧 助力建设15分钟智慧就业服务圈 劳动者点单政府派单培训机构接单",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1IOFNNdG9oOF9kbW1RSDMtN2hLZEZVNG93MllFU2o4Z3RlUHcyeHJIcmxWMDFjc2hUQm13UU1nLVJnNDg4WWZVWEZQN19fM0ZTNXlPVEJzcUtSNU5EV08wWTZiVU4zZy1qVUVN?oc=5",
+      "source": "中国就业网",
+      "published_at": "2026-12-28T17:25:53+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "上海市",
+      "source_type": "web",
+      "category": "ai_cases",
+      "score": 105.0,
+      "matched_ai_terms": [
+        "智慧就业"
+      ],
+      "matched_domain_terms": [
+        "就业服务"
+      ],
+      "is_expanded_window": false
+    },
     {
       "title": "提供约1200个岗位 成都这场招聘会聚焦人工智能产业链",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1td0htUU1EZUV4VnVaYU1ydkk1MGlBNVYxQlZvYmwxRUVZOUJ4TTMybS1qbHZyWHJIaTJIQ3AyamNNRll6cldOUTlrZW5hdw?oc=5",
@@ -137,6 +162,44 @@
       "is_expanded_window": false
     },
     {
+      "title": "2027年1月起，湖南438期补贴性职业技能培训班将陆续开班",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5uUkFMY3JpVHB2UkVZeGR4YUlJQzdkd0V3WUlwUDVwRG51TTNEbE5VeUxXLWh5bzY4U3pFQkNfNmN2d2M4R1JEVlhVZzhmdnktQTB6N3Njc29HWGxTUGc?oc=5",
+      "source": "长沙晚报",
+      "published_at": "2026-12-29T04:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_mobile",
+      "region": "湖南省",
+      "source_type": "mobile",
+      "category": "policies",
+      "score": 49.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "技能培训",
+        "职业技能"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "202612期南京市职业培训相关补贴发放名单公示",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE05dDBLbm00bGJwMDA0N3hMQlR0RlN0MzFJV2VabkxFN2FQdDJObFBIdE41R3VMSnJ0MHltSWIxNmY2X2I3WlZ5YU05NWdIQ1RoT19Md0wyZVJKa0EtdTFmWm1DSnBVUVZXU3FvYzJxekJnRkVrSTY0SjV3?oc=5",
+      "source": "南京市人力资源和社会保障局",
+      "published_at": "2026-12-28T18:42:18+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "南京市",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
       "title": "聚焦群众急难愁盼 扎实办好民生实事——学习领会中央经济工作会议精神述评之五",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ZNWl6R01YLTM2a1VVcUJ3b0lJdGF3SktjVzF5NTY2b3RfdzRWdUJ1c2lDYzJnTWpTVUVyLTFqZ21mVXEwUUJqUk5hTm43VzI5aWp5eURVcE5mZ2ZScndyeDJ3R09XZGZhWEk4UkIxWFRIcEE3ZElPOA?oc=5",
       "source": "辽宁省人力资源和社会保障厅",
@@ -175,44 +238,6 @@
       "is_expanded_window": false
     },
     {
-      "title": "关于注销劳务派遣经营许可的公告-通知公告",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE40a2tnVWN1cXVwVFlMcEM3eTBwOGtHTE95VlZGdlpMd2RGa2p0OHYtZlBYUmRVR2cwakJTT25oYk5IdVV4a0luaFVEaE9GTDNtQVdhcnNNMzZSdVNHZGFkYmZ3ZUJiemxhSWwxQXZ1S2NJa204bXc?oc=5",
-      "source": "沈阳市人力资源和社会保障局",
-      "published_at": "2026-12-28T13:40:29+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "policies",
-      "score": 45.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "江苏省政府党组会议和常务会议召开",
-      "url": "https://mp.weixin.qq.com/s/ZNk2CBd6liQ_yvFLDdCRoA",
-      "source": "江苏省人力资源和社会保障厅",
-      "published_at": "2026-12-28T12:00:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web",
-      "region": "江苏省",
-      "source_type": "web",
-      "category": "policies",
-      "score": 45.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
       "title": "坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六",
       "url": "https://hrss.hlj.gov.cn/hrss/c111735/202612/c00_32008385.shtml",
       "source": "黑龙江省人力资源和社会保障厅",
@@ -232,14 +257,14 @@
       "is_expanded_window": false
     },
     {
-      "title": "202612期南京市职业培训相关补贴发放名单公示",
-      "url": "https://rsj.nanjing.gov.cn/njsrlzyhshbzj/202612/t20261228_6077952.html",
-      "source": "南京市人力资源和社会保障局",
+      "title": "江苏省政府党组会议和常务会议召开",
+      "url": "https://mp.weixin.qq.com/s/ZNk2CBd6liQ_yvFLDdCRoA",
+      "source": "江苏省人力资源和社会保障厅",
       "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
-      "content_excerpt": "202612期南京市职业培训相关补贴发放名单公示，详见附件。公示期为7天，自2026年12月28日至2027年1月3日。 附件：202612期南京市职业培训相关补贴发放名单公示（单位申领） 主办单位：南京市人力资源和社会保障局 支持单位：南京市城市数字治理中心 苏ICP备05004952号-7 网站标识码：3201000044 苏公网安备 32010502010227号",
+      "content_excerpt": "",
       "channel": "official_web",
-      "region": "南京市",
+      "region": "江苏省",
       "source_type": "web",
       "category": "policies",
       "score": 45.0,
@@ -286,6 +311,26 @@
         "社会保障",
         "养老保险",
         "灵活就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "西安市灞桥区：零工驿站牵线 招聘高效破局",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VcEJSc0hITkJpRnpuUExSX2ktR0NsdDJSOGotWU1XYkVHd2RjbllWQkNXOVpZS2Rydkk5TDVReEhIYTdhLW5TZEFJNGJ4MEtnd3NIb01qLU9ybFpicVdyNTJNNVBHSVlwNjZqS0ZzV2xKQQ?oc=5",
+      "source": "陕西省人力资源和社会保障厅",
+      "published_at": "2026-12-28T11:14:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "西安市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 57.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障",
+        "零工驿站"
       ],
       "is_expanded_window": false
     },
@@ -369,34 +414,14 @@
       "is_expanded_window": false
     },
     {
-      "title": "办理了养老保险转移申请后，如何查询转移进度？",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeW9WQUhxR1gzS0pqcUNIQl91dVRPU00yVVdhc2FjUVFtMEFPV2J6bVhnSndKZXI1RExIZkc3UGJyWk13LTNwSU1NV2dpeVh1elU5RHBQRWVGZ3pjMEZFMTE0aFo3eGNBSDc0a1RjTXdnRUNtTlVBOGpmU1YwaVUxdkJMbFpadw?oc=5",
-      "source": "深圳人力资源和社会保障局",
-      "published_at": "2026-12-28T09:45:00+08:00",
-      "snippet": "",
+      "title": "详情 - 青岛市人力资源和社会保障局",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONUhhQjNjNk94bU1SZ0oybTZLQnlrRF9oZDUzUmVfcGl1NWNQX3E1bmtscjZjQUx4TVAwcGxCTlhvZkJkdXJaQmFWSnNWRkFZYllzME5TNlFtR0E2ZHExSkxpWlVWM1h4MHBpc3MtSmwzMm5HaDBXUnNIcTI4VXZXaDJaUQ?oc=5",
+      "source": "青岛市人力资源和社会保障局",
+      "published_at": "2026-12-28T19:58:06+08:00",
+      "snippet": "详情 青岛市人力资源和社会保障局",
       "content_excerpt": "",
       "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "practices",
-      "score": 53.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障",
-        "养老保险"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "仲裁公告 - 深圳人力资源和社会保障局",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EbEstV2RoU1p4aGtrZUpONVBZYzc1aEFJSEpEZVhEQ2ZlUHBaRVhGM1F6SHZBS3JHMnF2azlkbjF5bXlMTVNhRTBBamFQaTBsWVdJTEl4d1NwQ2ZhQUdEQ21NbzF1eTl4andnNWVBOGpRclZIM0E?oc=5",
-      "source": "深圳人力资源和社会保障局",
-      "published_at": "2026-12-28T17:35:22+08:00",
-      "snippet": "仲裁公告 深圳人力资源和社会保障局",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "深圳市",
+      "region": "青岛市",
       "source_type": "web",
       "category": "practices",
       "score": 48.0,
@@ -423,6 +448,60 @@
       "matched_domain_terms": [
         "人力资源和社会保障",
         "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "安徽庐江：“三聚焦”推进高校毕业生就业工作提质增效- 地方",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4ydWtBR3VsLUl3MDJJcXJKX2JPcjJNSWh5ejlfbHNBRGJUdkR6ODBBRWdleTY5bWJxelNQXzlUallvWm01MTREWjRZbTlidHVKU2VRa2UyVUUydndyU1Y1Z2JRNEdVM0tORG84?oc=5",
+      "source": "中国就业网",
+      "published_at": "2026-12-28T17:20:17+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "安徽省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 47.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "高校毕业生就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "河南鹤壁：山城区织密“1+8+100”家门口就业服务网- 地方",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAxcEEyQlpaR0hYaUdUNkhWWVRQVVhWQkRLMTNRZFlpRXhaMmYzMWY0eUpJSHpTYm5HTVAweWpRbHBJbWQzeGtzRDZpV3NSZ2FUMm5BT2ZmSEg2VE90VzhBYURvRTg4ZUQ0c0x3?oc=5",
+      "source": "中国就业网",
+      "published_at": "2026-12-28T15:55:35+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "河南省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 47.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "就业服务"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "湖北：2026年“才聚荆楚·共建支点”全国巡回招聘会走进东北大学",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90WHRJTEoyNjJPTmJyREFzVUp3OGZRTnpVaURrMWZveUVHYUQ3bFpoQ2dJanBHRzEyTVhvZ1BzWnZLVTYwaTF5QVBoTVllLVdEVUFLaWM5dTRwX1dvcjdTYmRTZlE0VFhQSFBV?oc=5",
+      "source": "中国就业网",
+      "published_at": "2026-12-28T17:25:54+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "全国",
+      "source_type": "web",
+      "category": "practices",
+      "score": 43.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "招聘会"
       ],
       "is_expanded_window": false
     },
@@ -521,6 +600,63 @@
       "is_expanded_window": false
     },
     {
+      "title": "南京市社会科学院及所属事业单位2026年公开招聘高层次人才拟聘用人员名单公示（二）",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE15cGhlOEV5VEoyWTlWcXlOUkNzSm5jUWVTcWxDdFRzMlZUUWJEc2I1cTJCT2xvcFdZbTAtQlA4a084MnFVakR5VUJBVERnWjlUS1V6M1dRSTAxQnBEUnlSNG9wbXZsYnVnNHhFS2RCZFhYWFZhUXRiN0Fn?oc=5",
+      "source": "南京市人力资源和社会保障局",
+      "published_at": "2026-12-28T18:42:17+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "南京市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "南京市卫生健康委员会所属部分事业单位2027年公开招聘卫技人员公告",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1mbWlNMGJiekN5RXJrNUVpcnpnNXY5R29PcWVJd0doeUhvcG1qQVdMRjJMaEtzbndSb09jYXlraU1nRC1xaEVvdnJocmQ5UndLOExScC00NzBuWnlhOTk4NEdvQUF6NkxWclJDNUlDbXBPTFY4VTNDa1N3?oc=5",
+      "source": "南京市人力资源和社会保障局",
+      "published_at": "2026-12-28T18:42:16+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "南京市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "上海大学拟聘人员公示",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mRndnbWU2SjhkNHFrR01CTzhiZzVDWVUxQ0pzOE91Ynl4ZThwcVozYUVqR0V6SXNJcFdCajlxbzI2S3d2ci1OM1hyWEFneFhGX25GTUVKNE5jdmRqcGZ2RkFoV0VOeThNbWhPR0tFZWc?oc=5",
+      "source": "上海市人力资源和社会保障局",
+      "published_at": "2026-12-28T18:29:32+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "上海市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
       "title": "喜报！广东57名个人、3个集体获全国表彰",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45a0pNUnFpTWtUOGFIcU96czZfLUt3X2UxMU1oUVV5UGJsdldWUk1laUpPRUV6QWYwQ2taYzlfR1hEUXJzUjA4VGcxRzJjQW1YMFEydUNkb0ZzS3NYMHZVUDNwem1mQXBrOXNwdlozMA?oc=5",
       "source": "广东省人力资源和社会保障局",
@@ -559,25 +695,6 @@
       "is_expanded_window": false
     },
     {
-      "title": "关于全国钢铁工业先进集体和先进个人推荐对象的公示",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBBc1R4MXJoWmYxUjNxME5OX2VpdVR5RkozcjZ0TnBobjRpMm96MlBOaHB4SmJ5VWlsYWZRVW5JdXpqZXVmRUVkbjVraFlkUVRUVmt0NFJpRjlmMnhQZU50QXEwZ0Z0ZW9xclpmMjNBaw?oc=5",
-      "source": "福建省人力资源和社会保障厅",
-      "published_at": "2026-12-28T17:29:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "全国",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
       "title": "试用期因个人原因辞职，要付违约金吗？答案看这儿",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKYmRvYmNVZHdvRGwxRG40MUVfR0c0VmFWZWFYX2hINGdNMDYwbkY1cThubjNCRkxVVTZheWkySFBzOGo5RTNCd2NydWFESDJmeGhuNUVVam9xODgyX20ycVVWc3Z0Q0EzODQxTVFIS2p2WkxKTVE?oc=5",
       "source": "辽宁省人力资源和社会保障厅",
@@ -586,120 +703,6 @@
       "content_excerpt": "",
       "channel": "official_web_index",
       "region": "",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "2026年度原由教育部门负责管理“X证书” 机构及企业自主评价机构备案评估结果公示",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9PVnFDaE1VdEkxd09wLVhXMmx4aDI3d1hhcTV5OUh1TFpDNlJBODUyeFY3bkdPZy1RS3hhVGE0UTB6Wmo5M1hFM001YmowUEh4TExLampmNlM5d2Y4WTJDanVsN0tlUQ?oc=5",
-      "source": "吉林省人力资源和社会保障厅",
-      "published_at": "2026-12-28T15:49:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "近期人事任免",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCenVlVVoyX29SZXAzOHE0OFVwSnZJRVRjUFN1RVFTaHgzNEZLeEJoRkdhUlVRU0liODNMNEZoSmwzaWZGNmM1N1BhbEhISWVxRDRVM3d1Y01HS1dkODZsMW4weGZoSEVQTm5CcTRiV2Q?oc=5",
-      "source": "东莞市人力资源和社会保障局",
-      "published_at": "2026-12-28T15:29:15+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web_index",
-      "region": "",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "12月28日，人社部、财政部公布关于2026年度调整退休人员基本养老金的通知了吗？",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0wYi1aZk12N1hySFRHVi15R3owbzg4dW5uZjdGQTdPcTVMU1N2QzdRT05vTC1xUjVpcGozaHExeDJnU2hjSm96YXBqalVBTEZiSmhR?oc=5",
-      "source": "网易新闻客户端",
-      "published_at": "2026-12-28T15:13:40+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "region": "",
-      "source_type": "media",
-      "category": "policies",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人社",
-        "养老金"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "总书记的人民情怀 “促进民营经济健康发展、高质量发展”",
-      "url": "https://rsj.sh.gov.cn/tgwyrsb_17088/20261228/t0035_1445437.html",
-      "source": "上海市人力资源和社会保障局",
-      "published_at": "2026-12-28T12:00:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web",
-      "region": "上海市",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "江苏八大行动送出百万就业岗位",
-      "url": "https://jshrss.jiangsu.gov.cn/art/2026/12/28/art_78497_11880389.html",
-      "source": "江苏省人力资源和社会保障厅",
-      "published_at": "2026-12-28T12:00:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web",
-      "region": "江苏省",
-      "source_type": "web",
-      "category": "practices",
-      "score": 40.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人力资源和社会保障",
-        "社会保障"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "朱从明赴盐城专题调研家政服务业发展 更大力度落实就...",
-      "url": "https://jshrss.jiangsu.gov.cn/art/2026/12/28/art_78497_11880307.html",
-      "source": "江苏省人力资源和社会保障厅",
-      "published_at": "2026-12-28T12:00:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "official_web",
-      "region": "江苏省",
       "source_type": "web",
       "category": "practices",
       "score": 40.0,
