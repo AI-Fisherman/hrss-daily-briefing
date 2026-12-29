@@ -174,6 +174,64 @@ def build_email_message(
     return msg
 
 
+AUTH_CODE_DOMAINS = {"gmail.com", "googlemail.com", "qq.com", "foxmail.com", "163.com", "126.com"}
+
+
+def _normalize_smtp_password(smtp_user: str, smtp_password: str) -> str:
+    """去除 Gmail 应用专用密码（xxxx xxxx xxxx xxxx）及 QQ/163 授权码中误复制的空格。"""
+    domain = smtp_user.split("@", 1)[1].strip().lower() if "@" in smtp_user else ""
+    if domain in AUTH_CODE_DOMAINS:
+        return re.sub(r"\s+", "", smtp_password)
+    return smtp_password.strip()
+
+
+def _smtp_authenticate(server: smtplib.SMTP, smtp_user: str, smtp_password: str) -> None:
+    """显式执行 SMTP 认证，防止 smtplib 二次尝试在已断连 socket 上掩盖真实 535 错误。"""
+    advertised = (server.esmtp_features.get("auth") or "").upper().split()
+    logger.info("SMTP 服务端支持的认证方式: %s", advertised or ["(未声明)"])
+
+    if not advertised:
+        server.login(smtp_user, smtp_password)
+        return
+
+    server.user = smtp_user
+    server.password = smtp_password
+    # 优先顺序：PLAIN -> LOGIN（若第一种返回明确 5xx 认证拒绝，立即抛出真实错误，避免被二次断连掩盖）
+    preferred = [m for m in ("PLAIN", "LOGIN") if m in advertised]
+    if not preferred:
+        server.login(smtp_user, smtp_password)
+        return
+
+    last_auth_err: smtplib.SMTPAuthenticationError | None = None
+    for idx, method in enumerate(preferred):
+        auth_fn = getattr(server, f"auth_{method.lower()}")
+        try:
+            code, resp = server.auth(method, auth_fn, initial_response_ok=True)
+            if code in (235, 503):
+                return
+        except smtplib.SMTPAuthenticationError as exc:
+            last_auth_err = exc
+            resp_text = (
+                exc.smtp_error.decode("utf-8", errors="replace")
+                if isinstance(exc.smtp_error, bytes)
+                else str(exc.smtp_error)
+            )
+            logger.error("SMTP AUTH %s 认证被拒绝: %s %s", method, exc.smtp_code, resp_text)
+            # 535 / 534 属于明确凭据/安全策略拒绝，直接抛出真实原因
+            if exc.smtp_code in (534, 535):
+                raise
+            # 否则继续尝试下一种方式
+            continue
+        except smtplib.SMTPServerDisconnected as exc:
+            if last_auth_err is not None:
+                raise last_auth_err from exc
+            logger.error("SMTP AUTH %s 阶段被服务端直接断开连接: %s", method, exc)
+            raise
+
+    if last_auth_err is not None:
+        raise last_auth_err
+
+
 def _deliver_via_smtp(
     host: str,
     port: int,
@@ -187,6 +245,7 @@ def _deliver_via_smtp(
     context = ssl.create_default_context()
     server: smtplib.SMTP | None = None
     sent = False
+    clean_password = _normalize_smtp_password(smtp_user, smtp_password)
     try:
         if use_ssl:
             server = smtplib.SMTP_SSL(host, port, timeout=30, context=context)
@@ -198,7 +257,7 @@ def _deliver_via_smtp(
             server.ehlo()
 
         logger.info("SMTP 连接建立成功 (%s:%d, ssl=%s)，开始登录认证...", host, port, use_ssl)
-        server.login(smtp_user, smtp_password)
+        _smtp_authenticate(server, smtp_user, clean_password)
         logger.info("SMTP 登录认证成功，开始投递邮件...")
         refused = server.sendmail(smtp_user, recipients, raw_message)
         if refused:
@@ -210,7 +269,6 @@ def _deliver_via_smtp(
             try:
                 server.quit()
             except Exception as quit_exc:
-                # QQ 邮箱等服务端在 250 OK 后常主动关闭连接导致 QUIT 报错，若已投递成功则视为正常
                 if sent:
                     logger.debug("邮件已成功投递，忽略退出连接时的服务端断连提示: %s", quit_exc)
                 try:

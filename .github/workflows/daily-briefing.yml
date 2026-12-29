@@ -12,7 +12,12 @@ on:
         default: ""
         type: string
       dry_run:
-        description: "演练模式（仅生成并归档，不向机器人发消息）"
+        description: "演练模式（仅生成并归档，不发邮件/消息）"
+        required: false
+        default: false
+        type: boolean
+      resend_latest:
+        description: "快速重发模式（直接发送已归档最新早报，约15秒完成，用于测试邮箱配置）"
         required: false
         default: false
         type: boolean
@@ -79,6 +84,9 @@ jobs:
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.resend_latest }}" = "true" ]; then
+            ARGS="$ARGS --resend-latest"
           fi
           python -m src.main $ARGS
 

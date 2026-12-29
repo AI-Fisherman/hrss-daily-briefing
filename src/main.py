@@ -58,6 +58,11 @@ def parse_args() -> argparse.Namespace:
         help="跳过写入仓库归档文件，仅在终端输出早报内容。",
     )
     parser.add_argument(
+        "--resend-latest",
+        action="store_true",
+        help="直接复用已归档的 reports/latest.md 重发邮件/通知，跳过新闻采集与大模型调用（用于快速验证发信）。",
+    )
+    parser.add_argument(
         "--verbose",
         action="store_true",
         help="输出更详细的调试日志。",
@@ -70,6 +75,40 @@ def _resolve_archive_url(target_date: date) -> str:
     if repo:
         return f"https://github.com/{repo}/blob/main/reports/{target_date.isoformat()}.md"
     return ""
+
+
+def _load_latest_archived_report(repo_root: Path, now_cst: datetime, fallback_date: date):
+    import json
+    from .models import BriefingReport
+
+    latest_md_path = repo_root / "reports" / "latest.md"
+    if not latest_md_path.exists():
+        raise FileNotFoundError(f"未找到可重发的归档文件: {latest_md_path}")
+    md_text = latest_md_path.read_text(encoding="utf-8")
+
+    # 尝试从最新 data JSON 读取元数据
+    data_files = sorted((repo_root / "data").glob("20??-??-??.json"), reverse=True)
+    target_date = fallback_date
+    used_llm = False
+    llm_provider = "archived"
+    if data_files:
+        try:
+            meta = json.loads(data_files[0].read_text(encoding="utf-8"))
+            target_date = date.fromisoformat(meta.get("target_date", fallback_date.isoformat()))
+            used_llm = bool(meta.get("used_llm", False))
+            llm_provider = str(meta.get("llm_provider", "archived"))
+        except Exception:
+            pass
+
+    return BriefingReport(
+        target_date=target_date,
+        generated_at=now_cst,
+        title=f"全国人社动态与AI赋能早报（{target_date.isoformat()}）",
+        markdown_content=md_text,
+        items=[],
+        used_llm=used_llm,
+        llm_provider=llm_provider,
+    )
 
 
 def main() -> int:
@@ -101,30 +140,35 @@ def main() -> int:
     else:
         target_date = (now_cst - timedelta(days=1)).date()
 
-    logger.info(
-        "开始执行全国人社早报任务｜当前北京时间：%s｜目标统计日期（前一日）：%s",
-        now_cst.strftime("%Y-%m-%d %H:%M:%S"),
-        target_date.isoformat(),
-    )
-
-    collector = NewsCollector(config, repo_root=repo_root)
-    items, stats = collector.collect(target_date)
-    logger.info("新闻采集与筛选统计: %s", stats)
-
-    report = generate_briefing(
-        target_date=target_date,
-        generated_at=now_cst,
-        items=items,
-        stats=stats,
-    )
-
-    if not args.skip_archive:
-        archived = archive_report(repo_root, report)
-        logger.info("已归档文件: %s", {k: str(v) for k, v in archived.items()})
+    if args.resend_latest:
+        logger.info("快速重发模式：直接加载已归档的 reports/latest.md 执行通知发送...")
+        report = _load_latest_archived_report(repo_root, now_cst, target_date)
+        target_date = report.target_date
     else:
-        print("\n" + "=" * 72)
-        print(report.markdown_content)
-        print("=" * 72 + "\n")
+        logger.info(
+            "开始执行全国人社早报任务｜当前北京时间：%s｜目标统计日期（前一日）：%s",
+            now_cst.strftime("%Y-%m-%d %H:%M:%S"),
+            target_date.isoformat(),
+        )
+
+        collector = NewsCollector(config, repo_root=repo_root)
+        items, stats = collector.collect(target_date)
+        logger.info("新闻采集与筛选统计: %s", stats)
+
+        report = generate_briefing(
+            target_date=target_date,
+            generated_at=now_cst,
+            items=items,
+            stats=stats,
+        )
+
+        if not args.skip_archive:
+            archived = archive_report(repo_root, report)
+            logger.info("已归档文件: %s", {k: str(v) for k, v in archived.items()})
+        else:
+            print("\n" + "=" * 72)
+            print(report.markdown_content)
+            print("=" * 72 + "\n")
 
     if not args.skip_notify:
         archive_url = _resolve_archive_url(target_date)
