@@ -54,31 +54,30 @@ bing_queries:
     - "人社 高效办成一件事"
     - "零工市场 就业服务 人社"
 
-# 官方直采信源（海外云环境自动容错，若访问受限自动跳过不影响主流程）
-official_sources:
-  mohrss_pages:
-    - name: "人社部-部内要闻"
-      url: "https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/buneiyaowen/"
-      category_hint: "policies"
-    - name: "人社部-地方动态"
-      url: "https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/dfdt/"
-      category_hint: "practices"
-    - name: "人社部-政策解读"
-      url: "https://www.mohrss.gov.cn/SYrlzyhshbzb/zcfg/zcjd/"
-      category_hint: "policies"
-  gov_cn_pages:
-    - name: "中国政府网-部门动态"
-      url: "https://www.gov.cn/lianbo/bumen/index.htm"
-      category_hint: "policies"
-    - name: "中国政府网-最新政策"
-      url: "https://www.gov.cn/zhengce/zuixin.htm"
-      category_hint: "policies"
+# 全国各省、自治区、直辖市及重点城市官方渠道清单（Web 端 + 移动端，共 58 个官方源）
+regional_channels_file: "config/regional_channels.yaml"
 
-# 自定义 RSS/Atom 订阅源（用户可自行添加各省人社厅或 RSSHub 微信公众号源）
+# 全国省市官方渠道采集策略配置
+regional_collection:
+  # 1. Web 端官方域名定向聚合（自动对 regional_channels.yaml 中的 .gov.cn 官网分批执行 site: 检索）
+  enable_web_site_queries: true
+  web_site_batch_size: 6
+  # 2. Web 端官网直采（自动对各省市官网/指定栏目页并发抓取，海外云访问受限时自动容错跳过）
+  enable_direct_web_scrape: true
+  direct_scrape_timeout: 6
+  # 3. 移动端官方政务新媒体定向检索（覆盖各省市官方微信公众号、政务 App 与微博矩阵发布动态）
+  enable_mobile_media_queries: true
+  mobile_media_batch_size: 6
+  # 4. 移动端 RSS 订阅直连（当渠道配置了 mobile.rss_url 或自定义 RSSHub/WeWe-RSS 时自动抓取）
+  enable_mobile_rss_feeds: true
+
+# 额外自定义 RSS/Atom 或网页订阅源（除全国 58 个内置省市官方渠道外，可继续在此追加区县/专题源）
 custom_rss_feeds: []
-# 示例：
-#   - name: "某省人社厅动态"
-#     url: "https://your-rsshub-instance/wechat/..."
+# 示例（如部署了自建 WeWe-RSS / RSSHub，可直接在此追加任意微信公众号或专题 RSS）：
+#   - name: "深圳人社微信公众号"
+#     url: "https://your-wewe-rss-or-rsshub/feeds/szhrss.atom"
+#     region: "深圳市"
+#     source_type: "mobile"
 #     category_hint: "practices"
 
 # 相关性与分类关键词权重配置
@@ -253,3 +252,22 @@ keywords:
     - "亚马逊"
     - "亿美元"
     - "万美元"
+    - "拟聘用人员公示"
+    - "拟录用人员公示"
+    - "面试资格复审"
+    - "面试成绩公示"
+    - "笔试成绩查询"
+    - "体检通知"
+    - "准考证打印"
+    - "递补体检"
+    - "采购公告"
+    - "中标（成交）"
+    - "中标公告"
+    - "招标公告"
+    - "竞争性磋商"
+    - "询价公告"
+    - "送达公告"
+    - "催告书"
+    - "领导接访日"
+    - "清洁用品"
+    - "物业管理服务"

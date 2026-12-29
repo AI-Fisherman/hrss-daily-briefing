@@ -107,7 +107,7 @@ def main() -> int:
         target_date.isoformat(),
     )
 
-    collector = NewsCollector(config)
+    collector = NewsCollector(config, repo_root=repo_root)
     items, stats = collector.collect(target_date)
     logger.info("新闻采集与筛选统计: %s", stats)
 

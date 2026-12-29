@@ -57,11 +57,21 @@
 
 ---
 
-## 🛠️ 自定义关键词与信息源
+## 🛠️ 自定义关键词与全国官方订阅源
 
-编辑 [`config/sources.yaml`](config/sources.yaml) 即可随时定制：
-- `search_queries`：增减全网检索主题词（例如加上你关注的省份名称）
-- `custom_rss_feeds`：添加各省人社厅或 RSSHub 订阅源
+项目内置了覆盖全国的 **58 个官方人社发布渠道（Web 端 + 移动端）**，详见 [`config/regional_channels.yaml`](config/regional_channels.yaml)：
+- **国家级（2 个）**：人力资源和社会保障部、中国政府网（国务院人社政策）
+- **省级全覆盖（32 个）**：全国 31 个省、自治区、直辖市人社厅（局）+ 新疆生产建设兵团人社局
+- **重点城市（24 个）**：深圳、广州、杭州、南京、苏州、成都、武汉、西安、青岛、宁波、厦门、大连、济南、长沙、郑州、合肥、沈阳、长春、福州、昆明、无锡、东莞、佛山、雄安新区
+
+采集机制同时兼顾 **Web 端** 与 **移动端**：
+- **Web 端**：自动对 58 个官方 `.gov.cn` 门户执行「官方域名定向索引（`site:xxx.gov.cn`）」+「官网容错直采」双通道采集。
+- **移动端**：自动按各省市官方微信公众号 / 政务新媒体名称（如 `北京人社`、`上海人力资源和社会保障`、`广东人社`、`浙江人社`、`深圳人社` 等）进行全网聚合检索；若你自建了 **WeWe-RSS / RSSHub**，在 [`config/regional_channels.yaml`](config/regional_channels.yaml) 对应地区的 `mobile.rss_url` 填入订阅链接即可开启微信公众号直连抓取。
+
+你也可以编辑 [`config/sources.yaml`](config/sources.yaml) 随时定制：
+- `search_queries`：增减全网检索主题词
+- `regional_collection`：开关官网直采、域名索引或移动端聚合策略
+- `custom_rss_feeds`：继续追加你关注的区县人社或专题 RSS/Atom 订阅源
 - `keywords.ai_and_tech`：微调 AI/信息化重点加权关键词
 
 ---

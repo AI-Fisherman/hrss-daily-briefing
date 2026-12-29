@@ -139,6 +139,53 @@ class PipelineTestCase(unittest.TestCase):
         self.assertIn("sign", payload)
         self.assertIn("timestamp", payload)
 
+    def test_regional_channels_coverage_and_attribution(self) -> None:
+        # 应完整覆盖国家级(2) + 31省区市及兵团(32) + 重点城市(24) = 58个官方渠道
+        self.assertGreaterEqual(len(self.collector.regional_channels), 58)
+        tiers = {ch.get("tier") for ch in self.collector.regional_channels}
+        self.assertEqual(tiers, {"national", "provincial", "key_city"})
+
+        for ch in self.collector.regional_channels:
+            self.assertTrue((ch.get("web") or {}).get("url"), f"{ch.get('id')} 缺少 Web URL")
+            self.assertTrue((ch.get("web") or {}).get("domain"), f"{ch.get('id')} 缺少 Web 域名")
+            self.assertTrue((ch.get("mobile") or {}).get("wechat_official"), f"{ch.get('id')} 缺少移动端公众号")
+
+        # 验证地区与 Web/移动端自动识别 + 常规体检/拟聘用公告过滤
+        target = date(2026, 12, 28)
+        items = [
+            NewsItem(
+                title="浙江省推出智慧人社AI大模型智能经办助手",
+                url="https://rlsbt.zj.gov.cn/art/2026/12/28/art_1.html",
+                source="rlsbt.zj.gov.cn",
+                published_at=datetime(2026, 12, 28, 10, 0, tzinfo=self.tz),
+                channel="official_web_index",
+                source_type="web",
+            ),
+            NewsItem(
+                title="深圳人社上线灵活就业社保免申即享移动端服务",
+                url="https://news.example.com/sz-mobile",
+                source="深圳人社",
+                published_at=datetime(2026, 12, 28, 11, 0, tzinfo=self.tz),
+                channel="official_mobile",
+                source_type="mobile",
+            ),
+            NewsItem(
+                title="某市2026年事业单位拟聘用人员公示",
+                url="https://rsj.wuhan.gov.cn/notice/1.html",
+                source="武汉市人力资源和社会保障局",
+                published_at=datetime(2026, 12, 28, 12, 0, tzinfo=self.tz),
+                channel="official_web",
+                source_type="web",
+            ),
+        ]
+        primary, _ = self.collector._filter_and_score(items, target)
+        self.assertEqual(len(primary), 2)
+        by_region = {item.region: item for item in primary}
+        self.assertIn("浙江省", by_region)
+        self.assertEqual(by_region["浙江省"].source_type, "web")
+        self.assertIn("深圳市", by_region)
+        self.assertEqual(by_region["深圳市"].source_type, "mobile")
+
 
 if __name__ == "__main__":
     unittest.main()

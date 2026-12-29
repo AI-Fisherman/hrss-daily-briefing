@@ -64,12 +64,19 @@ def _build_user_prompt(target_date: date, items: list[NewsItem], stats: dict[str
         "policies": "政策动态",
         "practices": "各地新做法",
     }
+    type_label = {
+        "web": "官方Web端",
+        "mobile": "官方移动端",
+        "media": "媒体报道",
+    }
     for idx, item in enumerate(items, start=1):
         excerpt = item.content_excerpt or item.snippet or "（无正文摘录，请依据标题客观呈现）"
         ai_tag = f" | AI关键词: {','.join(item.matched_ai_terms)}" if item.matched_ai_terms else ""
+        region_tag = f"【{item.region}】" if item.region else ""
+        src_type = type_label.get(item.source_type, "媒体报道")
         lines.append(
-            f"[{idx}] 【{cat_label.get(item.category, item.category)}】{item.title}\n"
-            f"- 来源：{item.source} | 发布时间：{item.published_date_str()}{ai_tag}\n"
+            f"[{idx}] 【{cat_label.get(item.category, item.category)}】{region_tag}{item.title}\n"
+            f"- 来源：{item.source}（{src_type}） | 发布时间：{item.published_date_str()}{ai_tag}\n"
             f"- 链接：{item.url}\n"
             f"- 摘录：{excerpt}\n"
         )
@@ -163,13 +170,15 @@ def generate_fallback_briefing(
     ai_items = [x for x in items if x.category == "ai_cases"]
     policy_items = [x for x in items if x.category == "policies"]
     practice_items = [x for x in items if x.category == "practices"]
+    regions = stats.get("regions_covered") or []
+    region_summary = f"｜涉及地区：{'、'.join(regions[:8])}{'等' if len(regions) > 8 else ''}" if regions else ""
 
     lines: list[str] = [
         f"# 📰 全国人社动态与AI赋能早报（{date_str}）",
         "",
         f"> 覆盖周期：{date_str}（前一日）全国人社部门最新动态｜"
         f"共精选 **{len(items)}** 条（AI/信息化 **{len(ai_items)}** 条 · "
-        f"政策 **{len(policy_items)}** 条 · 新做法 **{len(practice_items)}** 条）",
+        f"政策 **{len(policy_items)}** 条 · 新做法 **{len(practice_items)}** 条）{region_summary}",
         "",
     ]
     if stats.get("used_expanded_window"):
@@ -181,10 +190,13 @@ def generate_fallback_briefing(
     highlights = (ai_items[:2] + policy_items[:1] + practice_items[:1])[:3]
     if highlights:
         for h in highlights:
-            lines.append(f"- **{h.title}**（{h.source}）")
+            reg_prefix = f"【{h.region}】" if h.region else ""
+            lines.append(f"- **{reg_prefix}{h.title}**（{h.source}）")
     else:
         lines.append("- 前一日暂未监测到显著新增的全国人社公开报道，请留意官方渠道后续发布。")
     lines.append("")
+
+    type_badge = {"web": "🌐官网", "mobile": "📱移动端", "media": "📰媒体"}
 
     def _render_section(section_title: str, sec_items: list[NewsItem], empty_hint: str, limit: int) -> None:
         lines.append(f"## {section_title}")
@@ -196,11 +208,13 @@ def generate_fallback_briefing(
             tag = ""
             if item.matched_ai_terms:
                 tag = f" `{' / '.join(item.matched_ai_terms[:3])}`"
+            reg_prefix = f"【{item.region}】" if item.region else ""
+            badge = type_badge.get(item.source_type, "📰媒体")
             summary = item.snippet or item.content_excerpt
             summary_line = f"  \n  摘要：{summary[:130]}..." if summary else ""
             lines.append(
-                f"{idx}. **[{item.title}]({item.url})**{tag}  \n"
-                f"   来源：{item.source}｜发布时间：{item.published_date_str()}{summary_line}"
+                f"{idx}. **{reg_prefix}[{item.title}]({item.url})**{tag}  \n"
+                f"   来源：{item.source}（{badge}）｜发布时间：{item.published_date_str()}{summary_line}"
             )
         lines.append("")
 

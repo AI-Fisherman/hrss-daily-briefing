@@ -1,0 +1,837 @@
+# 全国人力资源和社会保障官方发布渠道清单（Web 端 + 移动端）
+# 覆盖：国家级（2）+ 全国 31 个省/自治区/直辖市及新疆生产建设兵团（32）+ 重点城市（24）
+#
+# 说明：
+# 1. Web 端：通过「官方域名定向索引检索（site:xxx.gov.cn）」+「官网直采容错」双通道覆盖
+# 2. 移动端：通过「官方微信公众号/政务新媒体名称定向检索」自动覆盖；若部署了 WeWe-RSS / RSSHub，
+#    只需在对应条目的 mobile.rss_url 填入订阅链接（或设置环境变量 RSSHUB_BASE_URL），即可自动直连抓取。
+# 3. 可将任意条目的 enabled 改为 false 关闭，或按相同格式新增地市/区县人社渠道。
+
+national:
+  - id: "mohrss"
+    region: "全国"
+    name: "人力资源和社会保障部"
+    tier: "national"
+    enabled: true
+    web:
+      url: "https://www.mohrss.gov.cn/"
+      domain: "mohrss.gov.cn"
+      news_urls:
+        - "https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/buneiyaowen/"
+        - "https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/dfdt/"
+        - "https://www.mohrss.gov.cn/SYrlzyhshbzb/zcfg/zcjd/"
+    mobile:
+      wechat_official: "人力资源和社会保障部"
+      app_or_miniapp: "掌上12333 APP / 电子社保卡小程序"
+      weibo: "人力资源和社会保障部"
+      rss_url: ""
+
+  - id: "gov_cn"
+    region: "全国"
+    name: "中国政府网（国务院人社政策）"
+    tier: "national"
+    enabled: true
+    web:
+      url: "https://www.gov.cn/"
+      domain: "www.gov.cn"
+      news_urls:
+        - "https://www.gov.cn/lianbo/bumen/index.htm"
+        - "https://www.gov.cn/zhengce/zuixin.htm"
+    mobile:
+      wechat_official: "中国政府网"
+      app_or_miniapp: "国务院客户端"
+      weibo: "中国政府网"
+      rss_url: ""
+
+# 全国 31 个省、自治区、直辖市 + 新疆生产建设兵团
+provincial:
+  # ---- 直辖市（4） ----
+  - id: "beijing"
+    region: "北京市"
+    name: "北京市人力资源和社会保障局"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rsj.beijing.gov.cn/"
+      domain: "rsj.beijing.gov.cn"
+    mobile:
+      wechat_official: "北京人社"
+      app_or_miniapp: "北京人社APP / 京通小程序"
+      weibo: "北京人社"
+      rss_url: ""
+
+  - id: "tianjin"
+    region: "天津市"
+    name: "天津市人力资源和社会保障局"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.tj.gov.cn/"
+      domain: "hrss.tj.gov.cn"
+    mobile:
+      wechat_official: "天津人社"
+      app_or_miniapp: "天津人力社保APP / 津心办"
+      weibo: "天津人社"
+      rss_url: ""
+
+  - id: "shanghai"
+    region: "上海市"
+    name: "上海市人力资源和社会保障局"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rsj.sh.gov.cn/"
+      domain: "rsj.sh.gov.cn"
+    mobile:
+      wechat_official: "上海人力资源和社会保障"
+      app_or_miniapp: "上海人社APP / 随申办"
+      weibo: "上海12333"
+      rss_url: ""
+
+  - id: "chongqing"
+    region: "重庆市"
+    name: "重庆市人力资源和社会保障局"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rlsbj.cq.gov.cn/"
+      domain: "rlsbj.cq.gov.cn"
+    mobile:
+      wechat_official: "重庆人社"
+      app_or_miniapp: "重庆人社APP / 渝快办"
+      weibo: "重庆人社"
+      rss_url: ""
+
+  # ---- 华北、东北（6） ----
+  - id: "hebei"
+    region: "河北省"
+    name: "河北省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.hebei.gov.cn/"
+      domain: "rst.hebei.gov.cn"
+    mobile:
+      wechat_official: "河北人社"
+      app_or_miniapp: "河北人社APP / 冀时办"
+      weibo: "河北人社"
+      rss_url: ""
+
+  - id: "shanxi"
+    region: "山西省"
+    name: "山西省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.shanxi.gov.cn/"
+      domain: "rst.shanxi.gov.cn"
+    mobile:
+      wechat_official: "山西人社"
+      app_or_miniapp: "民生山西APP / 三晋通"
+      weibo: "山西人社"
+      rss_url: ""
+
+  - id: "neimenggu"
+    region: "内蒙古自治区"
+    name: "内蒙古自治区人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.nmg.gov.cn/"
+      domain: "rst.nmg.gov.cn"
+    mobile:
+      wechat_official: "内蒙古人社"
+      app_or_miniapp: "内蒙古人社APP / 蒙速办"
+      weibo: "内蒙古人社"
+      rss_url: ""
+
+  - id: "liaoning"
+    region: "辽宁省"
+    name: "辽宁省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.ln.gov.cn/"
+      domain: "rst.ln.gov.cn"
+    mobile:
+      wechat_official: "辽宁人社"
+      app_or_miniapp: "辽事通APP"
+      weibo: "辽宁人社"
+      rss_url: ""
+
+  - id: "jilin"
+    region: "吉林省"
+    name: "吉林省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.jl.gov.cn/"
+      domain: "hrss.jl.gov.cn"
+    mobile:
+      wechat_official: "吉林人社"
+      app_or_miniapp: "吉林智慧人社APP / 吉事办"
+      weibo: "吉林人社"
+      rss_url: ""
+
+  - id: "heilongjiang"
+    region: "黑龙江省"
+    name: "黑龙江省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.hlj.gov.cn/"
+      domain: "hrss.hlj.gov.cn"
+    mobile:
+      wechat_official: "龙江人社"
+      app_or_miniapp: "龙江人社APP / 龙易办"
+      weibo: "龙江人社"
+      rss_url: ""
+
+  # ---- 华东（6） ----
+  - id: "jiangsu"
+    region: "江苏省"
+    name: "江苏省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://jshrss.jiangsu.gov.cn/"
+      domain: "jshrss.jiangsu.gov.cn"
+    mobile:
+      wechat_official: "江苏人社"
+      app_or_miniapp: "江苏智慧人社APP / 苏服办"
+      weibo: "江苏人社"
+      rss_url: ""
+
+  - id: "zhejiang"
+    region: "浙江省"
+    name: "浙江省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rlsbt.zj.gov.cn/"
+      domain: "rlsbt.zj.gov.cn"
+    mobile:
+      wechat_official: "浙江人社"
+      app_or_miniapp: "浙里办APP"
+      weibo: "浙江人社"
+      rss_url: ""
+
+  - id: "anhui"
+    region: "安徽省"
+    name: "安徽省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.ah.gov.cn/"
+      domain: "hrss.ah.gov.cn"
+    mobile:
+      wechat_official: "安徽人社"
+      app_or_miniapp: "皖事通APP"
+      weibo: "安徽人社"
+      rss_url: ""
+
+  - id: "fujian"
+    region: "福建省"
+    name: "福建省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.fujian.gov.cn/"
+      domain: "rst.fujian.gov.cn"
+    mobile:
+      wechat_official: "福建人社"
+      app_or_miniapp: "闽政通APP"
+      weibo: "福建人社"
+      rss_url: ""
+
+  - id: "jiangxi"
+    region: "江西省"
+    name: "江西省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.jiangxi.gov.cn/"
+      domain: "rst.jiangxi.gov.cn"
+    mobile:
+      wechat_official: "江西人社"
+      app_or_miniapp: "江西人社APP / 赣服通"
+      weibo: "江西人社"
+      rss_url: ""
+
+  - id: "shandong"
+    region: "山东省"
+    name: "山东省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.shandong.gov.cn/"
+      domain: "hrss.shandong.gov.cn"
+    mobile:
+      wechat_official: "山东人社"
+      app_or_miniapp: "爱山东APP"
+      weibo: "山东人社"
+      rss_url: ""
+
+  # ---- 华中、华南（6） ----
+  - id: "henan"
+    region: "河南省"
+    name: "河南省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.henan.gov.cn/"
+      domain: "hrss.henan.gov.cn"
+    mobile:
+      wechat_official: "河南人社"
+      app_or_miniapp: "河南人社APP / 豫事办"
+      weibo: "河南人社"
+      rss_url: ""
+
+  - id: "hubei"
+    region: "湖北省"
+    name: "湖北省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.hubei.gov.cn/"
+      domain: "rst.hubei.gov.cn"
+    mobile:
+      wechat_official: "湖北人社"
+      app_or_miniapp: "鄂汇办APP"
+      weibo: "湖北人社"
+      rss_url: ""
+
+  - id: "hunan"
+    region: "湖南省"
+    name: "湖南省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.hunan.gov.cn/"
+      domain: "rst.hunan.gov.cn"
+    mobile:
+      wechat_official: "湖南人社"
+      app_or_miniapp: "智慧人社APP / 湘易办"
+      weibo: "湖南人社"
+      rss_url: ""
+
+  - id: "guangdong"
+    region: "广东省"
+    name: "广东省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.gd.gov.cn/"
+      domain: "hrss.gd.gov.cn"
+    mobile:
+      wechat_official: "广东人社"
+      app_or_miniapp: "粤省事小程序 / 广东人社APP"
+      weibo: "广东人社"
+      rss_url: ""
+
+  - id: "guangxi"
+    region: "广西壮族自治区"
+    name: "广西壮族自治区人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.gxzf.gov.cn/"
+      domain: "rst.gxzf.gov.cn"
+    mobile:
+      wechat_official: "广西人社"
+      app_or_miniapp: "广西人社APP / 智桂通"
+      weibo: "广西人社"
+      rss_url: ""
+
+  - id: "hainan"
+    region: "海南省"
+    name: "海南省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.hainan.gov.cn/"
+      domain: "hrss.hainan.gov.cn"
+    mobile:
+      wechat_official: "海南人社"
+      app_or_miniapp: "海易办APP"
+      weibo: "海南人社"
+      rss_url: ""
+
+  # ---- 西南、西北（10） ----
+  - id: "sichuan"
+    region: "四川省"
+    name: "四川省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.sc.gov.cn/"
+      domain: "rst.sc.gov.cn"
+    mobile:
+      wechat_official: "四川人社"
+      app_or_miniapp: "四川人社APP / 天府通办"
+      weibo: "四川人社"
+      rss_url: ""
+
+  - id: "guizhou"
+    region: "贵州省"
+    name: "贵州省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.guizhou.gov.cn/"
+      domain: "rst.guizhou.gov.cn"
+    mobile:
+      wechat_official: "贵州人社"
+      app_or_miniapp: "贵州人社APP / 多彩宝"
+      weibo: "贵州人社"
+      rss_url: ""
+
+  - id: "yunnan"
+    region: "云南省"
+    name: "云南省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.yn.gov.cn/"
+      domain: "hrss.yn.gov.cn"
+    mobile:
+      wechat_official: "云南人社"
+      app_or_miniapp: "云南人社APP / 办事通"
+      weibo: "云南人社"
+      rss_url: ""
+
+  - id: "xizang"
+    region: "西藏自治区"
+    name: "西藏自治区人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.xizang.gov.cn/"
+      domain: "hrss.xizang.gov.cn"
+    mobile:
+      wechat_official: "西藏人社"
+      app_or_miniapp: "西藏人社APP"
+      weibo: ""
+      rss_url: ""
+
+  - id: "shaanxi"
+    region: "陕西省"
+    name: "陕西省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.shaanxi.gov.cn/"
+      domain: "rst.shaanxi.gov.cn"
+    mobile:
+      wechat_official: "陕西人社"
+      app_or_miniapp: "秦云就业小程序 / 陕西社会保险APP"
+      weibo: "陕西人社"
+      rss_url: ""
+
+  - id: "gansu"
+    region: "甘肃省"
+    name: "甘肃省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.gansu.gov.cn/"
+      domain: "rst.gansu.gov.cn"
+    mobile:
+      wechat_official: "甘肃人社"
+      app_or_miniapp: "甘肃人社认证APP / 甘快办"
+      weibo: "甘肃人社"
+      rss_url: ""
+
+  - id: "qinghai"
+    region: "青海省"
+    name: "青海省人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.qinghai.gov.cn/"
+      domain: "rst.qinghai.gov.cn"
+    mobile:
+      wechat_official: "青海人社"
+      app_or_miniapp: "青海人社通APP"
+      weibo: ""
+      rss_url: ""
+
+  - id: "ningxia"
+    region: "宁夏回族自治区"
+    name: "宁夏回族自治区人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://hrss.nx.gov.cn/"
+      domain: "hrss.nx.gov.cn"
+    mobile:
+      wechat_official: "宁夏人社"
+      app_or_miniapp: "我的宁夏APP"
+      weibo: "宁夏人社"
+      rss_url: ""
+
+  - id: "xinjiang"
+    region: "新疆维吾尔自治区"
+    name: "新疆维吾尔自治区人力资源和社会保障厅"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rst.xinjiang.gov.cn/"
+      domain: "rst.xinjiang.gov.cn"
+    mobile:
+      wechat_official: "新疆人社"
+      app_or_miniapp: "新疆智慧人社APP / 小程序"
+      weibo: ""
+      rss_url: ""
+
+  - id: "xjbt"
+    region: "新疆生产建设兵团"
+    name: "新疆生产建设兵团人力资源和社会保障局"
+    tier: "provincial"
+    enabled: true
+    web:
+      url: "https://rsj.xjbt.gov.cn/"
+      domain: "rsj.xjbt.gov.cn"
+    mobile:
+      wechat_official: "兵团人社"
+      app_or_miniapp: "兵团人社APP"
+      weibo: ""
+      rss_url: ""
+
+# 重点城市（副省级城市、计划单列市、数字人社创新标杆与核心省会，共 24 个）
+key_cities:
+  - id: "shenzhen"
+    region: "深圳市"
+    name: "深圳市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.sz.gov.cn/"
+      domain: "hrss.sz.gov.cn"
+    mobile:
+      wechat_official: "深圳人社"
+      app_or_miniapp: "i深圳APP / 深圳社保公众号"
+      weibo: "深圳人社"
+      rss_url: ""
+
+  - id: "guangzhou"
+    region: "广州市"
+    name: "广州市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.gz.gov.cn/"
+      domain: "rsj.gz.gov.cn"
+    mobile:
+      wechat_official: "广州人社"
+      app_or_miniapp: "穗好办APP"
+      weibo: "广州人社"
+      rss_url: ""
+
+  - id: "hangzhou"
+    region: "杭州市"
+    name: "杭州市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.hangzhou.gov.cn/"
+      domain: "hrss.hangzhou.gov.cn"
+    mobile:
+      wechat_official: "杭州人社"
+      app_or_miniapp: "浙里办（杭州人社）/ 杭州市民卡APP"
+      weibo: "杭州人社"
+      rss_url: ""
+
+  - id: "nanjing"
+    region: "南京市"
+    name: "南京市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.nanjing.gov.cn/"
+      domain: "rsj.nanjing.gov.cn"
+    mobile:
+      wechat_official: "南京人社"
+      app_or_miniapp: "我的南京APP"
+      weibo: "南京人社"
+      rss_url: ""
+
+  - id: "suzhou"
+    region: "苏州市"
+    name: "苏州市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.suzhou.gov.cn/"
+      domain: "hrss.suzhou.gov.cn"
+    mobile:
+      wechat_official: "苏州人社发布"
+      app_or_miniapp: "苏周到APP"
+      weibo: "苏州人社"
+      rss_url: ""
+
+  - id: "chengdu"
+    region: "成都市"
+    name: "成都市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://cdhrss.chengdu.gov.cn/"
+      domain: "cdhrss.chengdu.gov.cn"
+    mobile:
+      wechat_official: "成都人社局"
+      app_or_miniapp: "天府市民云APP"
+      weibo: "成都人社局"
+      rss_url: ""
+
+  - id: "wuhan"
+    region: "武汉市"
+    name: "武汉市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.wuhan.gov.cn/"
+      domain: "rsj.wuhan.gov.cn"
+    mobile:
+      wechat_official: "武汉人社"
+      app_or_miniapp: "武汉数智人社小程序 / 鄂汇办"
+      weibo: "武汉人社"
+      rss_url: ""
+
+  - id: "xian"
+    region: "西安市"
+    name: "西安市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://xahrss.xa.gov.cn/"
+      domain: "xahrss.xa.gov.cn"
+    mobile:
+      wechat_official: "西安人社12333"
+      app_or_miniapp: "秦务员APP"
+      weibo: "西安人社"
+      rss_url: ""
+
+  - id: "qingdao"
+    region: "青岛市"
+    name: "青岛市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.qingdao.gov.cn/"
+      domain: "hrss.qingdao.gov.cn"
+    mobile:
+      wechat_official: "青岛人社"
+      app_or_miniapp: "爱山东（青岛）"
+      weibo: "青岛人社"
+      rss_url: ""
+
+  - id: "ningbo"
+    region: "宁波市"
+    name: "宁波市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.ningbo.gov.cn/"
+      domain: "rsj.ningbo.gov.cn"
+    mobile:
+      wechat_official: "宁波人社"
+      app_or_miniapp: "浙里办（宁波）"
+      weibo: "宁波人社"
+      rss_url: ""
+
+  - id: "xiamen"
+    region: "厦门市"
+    name: "厦门市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.xm.gov.cn/"
+      domain: "hrss.xm.gov.cn"
+    mobile:
+      wechat_official: "厦门人社"
+      app_or_miniapp: "i厦门APP"
+      weibo: "厦门人社"
+      rss_url: ""
+
+  - id: "dalian"
+    region: "大连市"
+    name: "大连市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.dl.gov.cn/"
+      domain: "rsj.dl.gov.cn"
+    mobile:
+      wechat_official: "大连人社"
+      app_or_miniapp: "大连人社APP"
+      weibo: "大连人社"
+      rss_url: ""
+
+  - id: "jinan"
+    region: "济南市"
+    name: "济南市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://jnhrss.jinan.gov.cn/"
+      domain: "jnhrss.jinan.gov.cn"
+    mobile:
+      wechat_official: "济南人社"
+      app_or_miniapp: "爱山东（济南）"
+      weibo: "济南人社"
+      rss_url: ""
+
+  - id: "changsha"
+    region: "长沙市"
+    name: "长沙市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.changsha.gov.cn/"
+      domain: "rsj.changsha.gov.cn"
+    mobile:
+      wechat_official: "长沙人社"
+      app_or_miniapp: "我的长沙APP / 长沙人社12333"
+      weibo: "长沙人社"
+      rss_url: ""
+
+  - id: "zhengzhou"
+    region: "郑州市"
+    name: "郑州市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.zhengzhou.gov.cn/"
+      domain: "rsj.zhengzhou.gov.cn"
+    mobile:
+      wechat_official: "郑州人社"
+      app_or_miniapp: "郑好办APP"
+      weibo: "郑州人社"
+      rss_url: ""
+
+  - id: "hefei"
+    region: "合肥市"
+    name: "合肥市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.hefei.gov.cn/"
+      domain: "rsj.hefei.gov.cn"
+    mobile:
+      wechat_official: "合肥人社"
+      app_or_miniapp: "皖事通（合肥）"
+      weibo: "合肥人社"
+      rss_url: ""
+
+  - id: "shenyang"
+    region: "沈阳市"
+    name: "沈阳市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.shenyang.gov.cn/"
+      domain: "rsj.shenyang.gov.cn"
+    mobile:
+      wechat_official: "沈阳人社"
+      app_or_miniapp: "沈阳智慧人社APP"
+      weibo: "沈阳人社"
+      rss_url: ""
+
+  - id: "changchun"
+    region: "长春市"
+    name: "长春市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://ccrs.changchun.gov.cn/"
+      domain: "ccrs.changchun.gov.cn"
+    mobile:
+      wechat_official: "长春人社"
+      app_or_miniapp: "长春人社小程序"
+      weibo: ""
+      rss_url: ""
+
+  - id: "fuzhou"
+    region: "福州市"
+    name: "福州市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.fuzhou.gov.cn/"
+      domain: "rsj.fuzhou.gov.cn"
+    mobile:
+      wechat_official: "福州人社"
+      app_or_miniapp: "e福州APP"
+      weibo: "福州人社"
+      rss_url: ""
+
+  - id: "kunming"
+    region: "昆明市"
+    name: "昆明市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://rsj.km.gov.cn/"
+      domain: "rsj.km.gov.cn"
+    mobile:
+      wechat_official: "昆明人社通"
+      app_or_miniapp: "昆明人社通小程序"
+      weibo: ""
+      rss_url: ""
+
+  - id: "wuxi"
+    region: "无锡市"
+    name: "无锡市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.wuxi.gov.cn/"
+      domain: "hrss.wuxi.gov.cn"
+    mobile:
+      wechat_official: "无锡人社"
+      app_or_miniapp: "灵锡APP"
+      weibo: "无锡人社"
+      rss_url: ""
+
+  - id: "dongguan"
+    region: "东莞市"
+    name: "东莞市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://dghrss.dg.gov.cn/"
+      domain: "dghrss.dg.gov.cn"
+    mobile:
+      wechat_official: "东莞人社"
+      app_or_miniapp: "i莞家APP"
+      weibo: "东莞人社"
+      rss_url: ""
+
+  - id: "foshan"
+    region: "佛山市"
+    name: "佛山市人力资源和社会保障局"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://hrss.foshan.gov.cn/"
+      domain: "hrss.foshan.gov.cn"
+    mobile:
+      wechat_official: "佛山人社"
+      app_or_miniapp: "佛山通APP"
+      weibo: "佛山人社"
+      rss_url: ""
+
+  - id: "xiongan"
+    region: "雄安新区"
+    name: "雄安新区公共服务局（人社板块）"
+    tier: "key_city"
+    enabled: true
+    web:
+      url: "https://www.xiongan.gov.cn/"
+      domain: "xiongan.gov.cn"
+    mobile:
+      wechat_official: "雄安人社"
+      app_or_miniapp: "政通雄安APP"
+      weibo: "雄安发布"
+      rss_url: ""

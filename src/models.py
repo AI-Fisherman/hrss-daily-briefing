@@ -17,7 +17,9 @@ class NewsItem:
     published_at: datetime | None
     snippet: str = ""
     content_excerpt: str = ""
-    channel: str = ""  # google_news | bing_news | official | custom_rss | bocha | tavily
+    channel: str = ""  # google_news | bing_news | official_web | official_web_index | official_mobile | custom_rss | bocha | tavily
+    region: str = ""  # 全国 | 北京市 | 浙江省 | 深圳市 等
+    source_type: str = "media"  # web | mobile | media
     category: str = "practices"  # ai_cases | policies | practices
     score: float = 0.0
     matched_ai_terms: list[str] = field(default_factory=list)
