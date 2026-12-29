@@ -11,7 +11,13 @@ import yaml
 
 from src.collector import NewsCollector, _split_google_title_source, _term_in_text, _unwrap_bing_url
 from src.models import BriefingReport, NewsItem
-from src.notifier import build_feishu_payload, split_markdown_by_bytes
+from src.notifier import (
+    build_email_message,
+    build_feishu_payload,
+    parse_email_recipients,
+    resolve_smtp_config,
+    split_markdown_by_bytes,
+)
 from src.summarizer import generate_fallback_briefing
 
 
@@ -185,6 +191,42 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(by_region["浙江省"].source_type, "web")
         self.assertIn("深圳市", by_region)
         self.assertEqual(by_region["深圳市"].source_type, "mobile")
+
+    def test_email_smtp_resolution_and_mime_builder(self) -> None:
+        self.assertEqual(resolve_smtp_config("user@qq.com"), ("smtp.qq.com", 465, True))
+        self.assertEqual(resolve_smtp_config("user@163.com"), ("smtp.163.com", 465, True))
+        self.assertEqual(resolve_smtp_config("user@gmail.com"), ("smtp.gmail.com", 465, True))
+        self.assertEqual(resolve_smtp_config("user@outlook.com"), ("smtp.office365.com", 587, False))
+        self.assertEqual(
+            resolve_smtp_config("user@corp.example.com", smtp_host="mail.corp.example.com", smtp_port="465"),
+            ("mail.corp.example.com", 465, True),
+        )
+
+        recipients = parse_email_recipients("alice@example.com, bob@example.com; invalid")
+        self.assertEqual(recipients, ["alice@example.com", "bob@example.com"])
+
+        report = BriefingReport(
+            target_date=date(2026, 12, 28),
+            generated_at=datetime(2026, 12, 29, 8, 0, tzinfo=self.tz),
+            title="全国人社动态与AI赋能早报（2026-12-28）",
+            markdown_content="# 标题\n\n## 🤖 AI赋能\n- **浙江人社**上线大模型服务",
+            items=[],
+            used_llm=True,
+        )
+        msg = build_email_message(
+            report=report,
+            smtp_user="sender@qq.com",
+            recipients=["alice@example.com"],
+            archive_url="https://github.com/AI-Fisherman/hrss-daily-briefing/blob/main/reports/2026-12-28.md",
+        )
+        self.assertEqual(msg["To"], "alice@example.com")
+        parts = msg.get_payload()
+        self.assertEqual(len(parts), 2)
+        self.assertEqual(parts[0].get_content_type(), "text/plain")
+        self.assertEqual(parts[1].get_content_type(), "text/html")
+        html_body = parts[1].get_payload(decode=True).decode("utf-8")
+        self.assertIn("查看 GitHub 完整早报与历史归档", html_body)
+        self.assertIn("浙江人社", html_body)
 
 
 if __name__ == "__main__":

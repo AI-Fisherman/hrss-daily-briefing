@@ -1,22 +1,218 @@
-"""飞书 / 钉钉 / 企业微信群机器人多渠道推送模块。"""
+"""邮件（SMTP HTML/纯文本）及群机器人多渠道推送模块。"""
 
 from __future__ import annotations
 
 import base64
 import hashlib
 import hmac
+import html
 import logging
 import os
 import re
+import smtplib
+import ssl
 import time
+from email.header import Header
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.utils import formataddr
 from typing import Any
 from urllib.parse import quote_plus
 
 import requests
 
+from .archiver import _markdown_to_simple_html
 from .models import BriefingReport
 
 logger = logging.getLogger(__name__)
+
+# 常见发件邮箱域名 -> (SMTP服务器, 端口, 是否使用SSL直连)
+SMTP_PRESETS: dict[str, tuple[str, int, bool]] = {
+    "qq.com": ("smtp.qq.com", 465, True),
+    "foxmail.com": ("smtp.qq.com", 465, True),
+    "163.com": ("smtp.163.com", 465, True),
+    "126.com": ("smtp.126.com", 465, True),
+    "yeah.net": ("smtp.yeah.net", 465, True),
+    "gmail.com": ("smtp.gmail.com", 465, True),
+    "googlemail.com": ("smtp.gmail.com", 465, True),
+    "139.com": ("smtp.139.com", 465, True),
+    "sina.com": ("smtp.sina.com", 465, True),
+    "sina.cn": ("smtp.sina.cn", 465, True),
+    "sohu.com": ("smtp.sohu.com", 465, True),
+    "aliyun.com": ("smtp.aliyun.com", 465, True),
+    "outlook.com": ("smtp.office365.com", 587, False),
+    "hotmail.com": ("smtp.office365.com", 587, False),
+    "live.com": ("smtp.office365.com", 587, False),
+    "exmail.qq.com": ("smtp.exmail.qq.com", 465, True),
+    "feishu.cn": ("smtp.feishu.cn", 465, True),
+}
+
+
+def resolve_smtp_config(
+    smtp_user: str, smtp_host: str = "", smtp_port: str = ""
+) -> tuple[str, int, bool]:
+    """根据发件邮箱域名自动推断 SMTP 服务器与端口，也支持显式指定覆盖。"""
+    host = smtp_host.strip()
+    port_raw = str(smtp_port).strip()
+
+    if host:
+        port = int(port_raw) if port_raw.isdigit() else 465
+        use_ssl = port == 465
+        return host, port, use_ssl
+
+    domain = smtp_user.split("@", 1)[1].strip().lower() if "@" in smtp_user else ""
+    if domain in SMTP_PRESETS:
+        preset_host, preset_port, preset_ssl = SMTP_PRESETS[domain]
+        if port_raw.isdigit():
+            port = int(port_raw)
+            return preset_host, port, port == 465
+        return preset_host, preset_port, preset_ssl
+
+    # 企业邮箱兜底猜测 smtp.<domain>:465（建议在环境变量中显式填写 SMTP_HOST）
+    if domain:
+        port = int(port_raw) if port_raw.isdigit() else 465
+        return f"smtp.{domain}", port, port == 465
+
+    raise ValueError("无法识别 SMTP 服务器地址，请配置 SMTP_HOST。")
+
+
+def parse_email_recipients(raw_recipients: str) -> list[str]:
+    """解析逗号、分号或空白分隔的收件邮箱列表。"""
+    parts = re.split(r"[,;，；\s]+", raw_recipients.strip())
+    return [p.strip() for p in parts if p.strip() and "@" in p]
+
+
+def render_email_html(report: BriefingReport, archive_url: str = "") -> str:
+    """渲染适配桌面与手机邮件客户端的精排 HTML 邮件正文。"""
+    body_html = _markdown_to_simple_html(report.markdown_content)
+    # 针对主流邮件客户端补充内联样式，确保 Outlook / 网易 / QQ / Foxmail 样式稳定
+    body_html = (
+        body_html.replace(
+            "<h1>",
+            '<h1 style="font-size:21px;line-height:1.4;color:#0f172a;margin:0 0 14px 0;">',
+        )
+        .replace(
+            "<h2>",
+            '<h2 style="font-size:16px;line-height:1.4;color:#1e3a8a;margin:24px 0 10px 0;'
+            'padding-bottom:6px;border-bottom:2px solid #dbeafe;">',
+        )
+        .replace(
+            "<h3>",
+            '<h3 style="font-size:15px;color:#1e40af;margin:16px 0 8px 0;">',
+        )
+        .replace(
+            "<blockquote>",
+            '<blockquote style="margin:12px 0 18px 0;padding:10px 14px;background:#eff6ff;'
+            'border-left:4px solid #2563eb;border-radius:4px;color:#1e40af;font-size:13px;">',
+        )
+        .replace("<ul>", '<ul style="padding-left:20px;margin:8px 0 14px 0;">')
+        .replace("<ol>", '<ol style="padding-left:20px;margin:8px 0 14px 0;">')
+        .replace("<li>", '<li style="margin-bottom:10px;line-height:1.7;">')
+        .replace(
+            "<code>",
+            '<code style="background:#eff6ff;color:#1d4ed8;padding:1px 6px;border-radius:4px;font-size:12px;">',
+        )
+        .replace("<a ", '<a style="color:#1d4ed8;text-decoration:none;" ')
+    )
+
+    archive_btn = ""
+    if archive_url:
+        safe_url = html.escape(archive_url, quote=True)
+        archive_btn = (
+            '<div style="margin-top:22px;text-align:center;">'
+            f'<a href="{safe_url}" target="_blank" '
+            'style="display:inline-block;padding:10px 22px;background:#1d4ed8;color:#ffffff;'
+            'text-decoration:none;border-radius:6px;font-size:14px;font-weight:600;">'
+            "📖 查看 GitHub 完整早报与历史归档"
+            "</a></div>"
+        )
+
+    mode_text = "AI 深度提炼" if report.used_llm else "多源规则聚合"
+    gen_time = report.generated_at.strftime("%Y-%m-%d %H:%M")
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /></head>
+<body style="margin:0;padding:18px 10px;background-color:#f3f6fb;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#1f2937;">
+  <div style="max-width:740px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:20px 26px;color:#ffffff;">
+      <div style="font-size:12px;opacity:0.88;letter-spacing:0.5px;">每日 08:00 云端自动送达 · 全国人社情报追踪</div>
+      <div style="font-size:20px;font-weight:700;margin-top:6px;">📰 {html.escape(report.title)}</div>
+    </div>
+    <div style="padding:24px 26px;font-size:14px;line-height:1.75;color:#1f2937;">
+      {body_html}
+      {archive_btn}
+    </div>
+    <div style="padding:14px 26px;background:#f8fafc;border-top:1px solid #e5e7eb;font-size:12px;color:#64748b;text-align:center;">
+      生成时间：{gen_time} (北京时间) ｜ 摘要模式：{mode_text} ｜ 覆盖全国 58 个省市人社官方渠道及全网动态
+    </div>
+  </div>
+</body>
+</html>"""
+
+
+def build_email_message(
+    report: BriefingReport,
+    smtp_user: str,
+    recipients: list[str],
+    archive_url: str = "",
+    from_name: str = "全国人社AI早报",
+) -> MIMEMultipart:
+    """构造同时包含纯文本与 HTML 版本的标准 MIME 邮件对象。"""
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = Header(f"📰 {report.title}", "utf-8").encode()
+    msg["From"] = formataddr((Header(from_name, "utf-8").encode(), smtp_user))
+    msg["To"] = ", ".join(recipients)
+
+    plain_text = report.markdown_content.strip()
+    if archive_url:
+        plain_text += f"\n\n完整归档链接：{archive_url}\n"
+
+    html_content = render_email_html(report, archive_url=archive_url)
+    msg.attach(MIMEText(plain_text, "plain", "utf-8"))
+    msg.attach(MIMEText(html_content, "html", "utf-8"))
+    return msg
+
+
+def send_email(
+    report: BriefingReport,
+    recipients: list[str],
+    smtp_user: str,
+    smtp_password: str,
+    smtp_host: str = "",
+    smtp_port: str = "",
+    archive_url: str = "",
+    from_name: str = "全国人社AI早报",
+) -> None:
+    """通过 SMTP（SSL/STARTTLS）发送每日人社早报邮件。"""
+    if not recipients:
+        raise ValueError("收件人邮箱列表为空。")
+
+    host, port, use_ssl = resolve_smtp_config(smtp_user, smtp_host, smtp_port)
+    msg = build_email_message(
+        report=report,
+        smtp_user=smtp_user,
+        recipients=recipients,
+        archive_url=archive_url,
+        from_name=from_name,
+    )
+
+    logger.info("正在通过 SMTP (%s:%d, ssl=%s) 发送早报邮件...", host, port, use_ssl)
+    context = ssl.create_default_context()
+
+    if use_ssl:
+        with smtplib.SMTP_SSL(host, port, timeout=25, context=context) as server:
+            server.login(smtp_user, smtp_password)
+            server.sendmail(smtp_user, recipients, msg.as_string())
+    else:
+        with smtplib.SMTP(host, port, timeout=25) as server:
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+            server.login(smtp_user, smtp_password)
+            server.sendmail(smtp_user, recipients, msg.as_string())
+
+    logger.info("早报邮件发送成功（收件人数量：%d）。", len(recipients))
 
 
 def split_markdown_by_bytes(text: str, max_bytes: int = 3800) -> list[str]:
@@ -31,7 +227,6 @@ def split_markdown_by_bytes(text: str, max_bytes: int = 3800) -> list[str]:
     for line in text.splitlines(keepends=True):
         line_bytes = len(line.encode("utf-8"))
         if line_bytes > max_bytes:
-            # 极端超长单行，按字符安全切片
             if current_lines:
                 chunks.append("".join(current_lines).strip())
                 current_lines = []
@@ -65,10 +260,8 @@ def _format_for_feishu_card(markdown_text: str) -> str:
     """将标准 Markdown 调整为飞书卡片渲染更友好的格式。"""
     lines: list[str] = []
     for line in markdown_text.splitlines():
-        # 去掉一级标题（已显示在卡片 Header 中）
         if line.startswith("# "):
             continue
-        # 将二级/三级标题转为粗体段落，避免旧版飞书客户端原样显示 # 号
         if line.startswith("## "):
             lines.append(f"\n**{line[3:].strip()}**")
         elif line.startswith("### "):
@@ -76,7 +269,6 @@ def _format_for_feishu_card(markdown_text: str) -> str:
         else:
             lines.append(line)
     body = "\n".join(lines).strip()
-    # 飞书卡片 markdown 元素控制在安全长度内
     if len(body) > 9500:
         body = body[:9400] + "\n\n...（内容较长，请点击下方按钮查看完整归档早报）"
     return body
@@ -179,7 +371,6 @@ def send_dingtalk(
     content = report.markdown_content.strip()
     if archive_url:
         content += f"\n\n---\n📖 [查看 GitHub 完整归档早报]({archive_url})"
-    # 钉钉 Markdown 单条消息上限约 20000 字节
     chunks = split_markdown_by_bytes(content, max_bytes=16000)
     total = len(chunks)
     for idx, chunk in enumerate(chunks, start=1):
@@ -205,7 +396,6 @@ def send_wecom(
     webhook_url: str, report: BriefingReport, archive_url: str = ""
 ) -> None:
     content = report.markdown_content.strip()
-    # 企业微信不支持二级以上的部分复杂语法或一级标题过长，精简优化
     content = re.sub(r"^#\s+", "## ", content, flags=re.MULTILINE)
     if archive_url:
         content += f"\n\n📖 [查看完整归档早报]({archive_url})"
@@ -231,8 +421,17 @@ def send_wecom(
 def dispatch_notifications(
     report: BriefingReport, archive_url: str = "", dry_run: bool = False
 ) -> dict[str, str]:
-    """根据环境变量自动向已配置的飞书/钉钉/企业微信机器人发送早报。"""
+    """根据环境变量自动通过邮件（优先）或已配置的群机器人发送早报。"""
     results: dict[str, str] = {}
+
+    smtp_user = os.getenv("SMTP_USER", "").strip()
+    smtp_password = os.getenv("SMTP_PASSWORD", "").strip()
+    smtp_host = os.getenv("SMTP_HOST", "").strip()
+    smtp_port = os.getenv("SMTP_PORT", "").strip()
+    email_to_raw = os.getenv("EMAIL_TO", "").strip()
+    from_name = os.getenv("SMTP_FROM_NAME", "全国人社AI早报").strip() or "全国人社AI早报"
+    recipients = parse_email_recipients(email_to_raw)
+    email_ready = bool(smtp_user and smtp_password and recipients)
 
     feishu_url = os.getenv("FEISHU_WEBHOOK_URL", "").strip()
     feishu_secret = os.getenv("FEISHU_SECRET", "").strip()
@@ -242,24 +441,47 @@ def dispatch_notifications(
 
     configured = [
         name
-        for name, url in (
-            ("feishu", feishu_url),
-            ("dingtalk", dingtalk_url),
-            ("wecom", wecom_url),
+        for name, enabled in (
+            ("email", email_ready),
+            ("feishu", bool(feishu_url)),
+            ("dingtalk", bool(dingtalk_url)),
+            ("wecom", bool(wecom_url)),
         )
-        if url
+        if enabled
     ]
 
     if not configured:
+        if recipients and not (smtp_user and smtp_password):
+            logger.warning(
+                "已检测到收件邮箱（EMAIL_TO），但尚未配置发件邮箱凭证（SMTP_USER / SMTP_PASSWORD），"
+                "已跳过邮件发送，仅完成仓库归档。"
+            )
+            return {"status": "skipped_missing_smtp_credentials"}
         logger.warning(
-            "未检测到任何群机器人 Webhook（FEISHU_WEBHOOK_URL / DINGTALK_WEBHOOK_URL / WECOM_WEBHOOK_URL），"
-            "已跳过推送，仅完成仓库归档。"
+            "未检测到已配置完成的邮件或机器人推送通道，已跳过推送，仅完成仓库归档。"
         )
-        return {"status": "skipped_no_webhook"}
+        return {"status": "skipped_no_channel"}
 
     if dry_run:
-        logger.info("[dry-run] 检测到已配置推送渠道：%s，跳过实际网络发送。", ", ".join(configured))
+        logger.info("[dry-run] 检测到已配置推送渠道：%s，跳过实际发送。", ", ".join(configured))
         return {ch: "dry_run" for ch in configured}
+
+    if email_ready:
+        try:
+            send_email(
+                report=report,
+                recipients=recipients,
+                smtp_user=smtp_user,
+                smtp_password=smtp_password,
+                smtp_host=smtp_host,
+                smtp_port=smtp_port,
+                archive_url=archive_url,
+                from_name=from_name,
+            )
+            results["email"] = "ok"
+        except Exception as exc:
+            logger.error("邮件发送失败: %s", exc)
+            results["email"] = f"error: {exc}"
 
     if feishu_url:
         try:
