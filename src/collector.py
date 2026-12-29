@@ -215,6 +215,9 @@ class NewsCollector:
         self._domain_to_channel, self._mobile_to_channel = self._build_channel_indexes()
 
         self.session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=20, pool_maxsize=20)
+        self.session.mount("https://", adapter)
+        self.session.mount("http://", adapter)
         self.session.headers.update(DEFAULT_HEADERS)
 
     def _build_channel_indexes(

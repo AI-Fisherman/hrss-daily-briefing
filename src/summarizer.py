@@ -83,37 +83,42 @@ def _build_user_prompt(target_date: date, items: list[NewsItem], stats: dict[str
     return "\n".join(lines)
 
 
+def _env_or_default(name: str, default: str) -> str:
+    val = (os.getenv(name) or "").strip()
+    return val if val else default
+
+
 def _detect_llm_config() -> dict[str, str] | None:
     """自动识别已配置的大模型 API（支持通用 OpenAI 兼容 / Gemini / DeepSeek / 通义千问）。"""
-    if os.getenv("LLM_API_KEY"):
+    if (os.getenv("LLM_API_KEY") or "").strip():
         return {
             "provider": "openai-compatible",
             "api_key": os.environ["LLM_API_KEY"].strip(),
-            "base_url": os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
-            "model": os.getenv("LLM_MODEL", "gpt-4o-mini").strip(),
+            "base_url": _env_or_default("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
+            "model": _env_or_default("LLM_MODEL", "gpt-4o-mini"),
         }
-    if os.getenv("GEMINI_API_KEY"):
+    if (os.getenv("GEMINI_API_KEY") or "").strip():
         return {
             "provider": "gemini",
             "api_key": os.environ["GEMINI_API_KEY"].strip(),
-            "model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+            "model": _env_or_default("GEMINI_MODEL", "gemini-2.5-flash"),
         }
-    if os.getenv("DEEPSEEK_API_KEY"):
+    if (os.getenv("DEEPSEEK_API_KEY") or "").strip():
         return {
             "provider": "deepseek",
             "api_key": os.environ["DEEPSEEK_API_KEY"].strip(),
-            "base_url": os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").rstrip("/"),
-            "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip(),
+            "base_url": _env_or_default("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").rstrip("/"),
+            "model": _env_or_default("DEEPSEEK_MODEL", "deepseek-chat"),
         }
-    if os.getenv("DASHSCOPE_API_KEY"):
+    if (os.getenv("DASHSCOPE_API_KEY") or "").strip():
         return {
             "provider": "dashscope-qwen",
             "api_key": os.environ["DASHSCOPE_API_KEY"].strip(),
-            "base_url": os.getenv(
+            "base_url": _env_or_default(
                 "DASHSCOPE_BASE_URL",
                 "https://dashscope.aliyuncs.com/compatible-mode/v1",
             ).rstrip("/"),
-            "model": os.getenv("DASHSCOPE_MODEL", "qwen-plus").strip(),
+            "model": _env_or_default("DASHSCOPE_MODEL", "qwen-plus"),
         }
     return None
 

@@ -228,6 +228,20 @@ class PipelineTestCase(unittest.TestCase):
         self.assertIn("查看 GitHub 完整早报与历史归档", html_body)
         self.assertIn("浙江人社", html_body)
 
+    def test_empty_env_var_fallback_for_llm_model(self) -> None:
+        from unittest.mock import patch
+        from src.summarizer import _detect_llm_config
+
+        with patch.dict(
+            "os.environ",
+            {"LLM_API_KEY": "", "GEMINI_API_KEY": "test-key", "GEMINI_MODEL": ""},
+            clear=False,
+        ):
+            cfg = _detect_llm_config()
+            self.assertIsNotNone(cfg)
+            self.assertEqual(cfg["provider"], "gemini")
+            self.assertEqual(cfg["model"], "gemini-2.5-flash")
+
 
 if __name__ == "__main__":
     unittest.main()
