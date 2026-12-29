@@ -1,22 +1,42 @@
 {
   "target_date": "2026-12-28",
-  "generated_at": "2026-12-29T16:35:15.895496+08:00",
+  "generated_at": "2026-12-29T16:51:01.419859+08:00",
   "title": "全国人社动态与AI赋能早报（2026-12-28）",
   "used_llm": false,
   "llm_provider": "fallback-rules",
   "stats": {
-    "raw_collected": 163,
+    "configured_official_channels": 58,
+    "raw_collected": 709,
     "channel_counts": {
-      "google_news": 163,
+      "google_news": 126,
       "bing_news": 0,
-      "official": 0
+      "official_web_index": 84,
+      "official_web": 470,
+      "official_mobile": 29
     },
-    "primary_window_count": 27,
-    "selected_count": 27,
+    "primary_window_count": 68,
+    "selected_count": 35,
     "used_expanded_window": false,
     "ai_cases_count": 1,
-    "policies_count": 6,
-    "practices_count": 20
+    "policies_count": 12,
+    "practices_count": 22,
+    "web_official_count": 29,
+    "mobile_official_count": 1,
+    "regions_covered": [
+      "上海市",
+      "全国",
+      "南京市",
+      "广东省",
+      "广州市",
+      "成都市",
+      "江苏省",
+      "沈阳市",
+      "济南市",
+      "深圳市",
+      "苏州市",
+      "西藏自治区",
+      "黑龙江省"
+    ]
   },
   "items": [
     {
@@ -27,6 +47,8 @@
       "snippet": "",
       "content_excerpt": "",
       "channel": "google_news",
+      "region": "成都市",
+      "source_type": "media",
       "category": "ai_cases",
       "score": 81.0,
       "matched_ai_terms": [
@@ -44,9 +66,11 @@
       "published_at": "2026-12-28T15:00:21+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_mobile",
+      "region": "",
+      "source_type": "mobile",
       "category": "policies",
-      "score": 52.0,
+      "score": 54.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
         "人社",
@@ -56,85 +80,212 @@
       "is_expanded_window": false
     },
     {
-      "title": "12月28日，人社部、财政部公布关于2026年度调整退休人员基本养老金的通知了吗？",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0wYi1aZk12N1hySFRHVi15R3owbzg4dW5uZjdGQTdPcTVMU1N2QzdRT05vTC1xUjVpcGozaHExeDJnU2hjSm96YXBqalVBTEZiSmhR?oc=5",
-      "source": "网易新闻客户端",
-      "published_at": "2026-12-28T15:13:40+08:00",
+      "title": "济南市人力资源和社会保障局关于公布2026年市级创业孵化（示范）基地复审结果的通知",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZEVwajEyVHdMbk5DdWUza0ducXlDcjZpVjlrVnVmemhBSHFfSWFWa1NCSXZ4YzZjeFlYdjNaTWQzak9HRWVHYktQbXZjWlVVcEF2RHZsSnB1STF3U3BvNUdGN29RSUlkVy1MTWp2MkdiTUQyem1sWXMwWFdfSDN4anhobjVHRURXNTdRNXRuTkR5WGVmNmc?oc=5",
+      "source": "济南市人力资源和社会保障局",
+      "published_at": "2026-12-28T15:53:05+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web_index",
+      "region": "济南市",
+      "source_type": "web",
+      "category": "policies",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "西藏自治区人力资源和社会保障厅财政厅总工会关于印发《西藏...",
+      "url": "https://hrss.xizang.gov.cn/xwzx/tzgg/202612/t20261228_575417.html",
+      "source": "西藏自治区人力资源和社会保障厅",
+      "published_at": "2026-12-28T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "各市地人力资源和社会保障局、财政局、总工会（办事处），自治区相关单位：现将《西藏自治区职业技能竞赛管理办法》印发给你们，请结合实际贯彻执行。 第一条 为深入贯彻习近平总书记关于技能人才工作的重要指示精神，健全职业技能竞赛体系，规范我区职业技能竞赛活动，完善高技能人才培养选拔机制，加强高技能人才队伍建设，根据《中共中央办公厅 国务院办公厅印发<关于加强新时代高技能人才队伍建设的意见>的通知》（中办发〔2022〕58号）《人力资源社会保障部 财政部关于实施“技能照亮前程”培训行动的通知》（人社部发〔2025〕10号）精神，结合我区实际，制定本办法。 第二条 本办法所称职业技能竞赛，依据国家职业技能标准、行业规范或特定职业（工种）技能要求，结合我区经济社会发展对高技能人才的需求，有组织开展的职业技能竞技活动。竞赛重点突出具有国家职业技能标准的职业，兼顾符合自治区产业发展的地方特色职业（工种）。 第三条 职业技能竞赛经费来源包括财政资金，主办、承办及协办等单位出资，企事业单位提供的冠名、广告宣传等资金，社会赞助、捐赠等其他资金。 第四条 人力资源社会保障部门统筹规划和规范职业技能竞赛工作，对职",
+      "channel": "official_web",
+      "region": "西藏自治区",
+      "source_type": "web",
+      "category": "policies",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "深圳市人力资源和社会保障局关于增选深圳市劳动能力鉴定总检专家和复核专家的通知-通知公告",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE01Yy14dXNFWWpOc1QteDhXQ09GazUzYUNIdmxzRUF5cjhKNlVmazZHLU1CQ2NmaXRkVWNMQ3FVWURCb0xVci0yTmNGcjBnbVZzd25sdU9ISnpPVkVKYkpFYmR2b3Qza3FBTTR6SW0tX0ZDdw?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2026-12-28T11:43:45+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "深圳市",
+      "source_type": "web",
+      "category": "policies",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "聚焦群众急难愁盼 扎实办好民生实事——学习领会中央经济工作会议精神述评之五",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ZNWl6R01YLTM2a1VVcUJ3b0lJdGF3SktjVzF5NTY2b3RfdzRWdUJ1c2lDYzJnTWpTVUVyLTFqZ21mVXEwUUJqUk5hTm43VzI5aWp5eURVcE5mZ2ZScndyeDJ3R09XZGZhWEk4UkIxWFRIcEE3ZElPOA?oc=5",
+      "source": "辽宁省人力资源和社会保障厅",
+      "published_at": "2026-12-28T16:50:06+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ09fZmVXQXIzaFdCSURuckQ2SERuRDlvWXd6RFhGWExIdHlXc2p6cFZPbmFWUnVZNFItY0xrNkFIRnV5M1lwWjRLb3dDa1hCT2lXZUVjRVpoeS01MHZPc2MyVy1md21pYzMwUlNvSkd4S2c?oc=5",
+      "source": "辽宁省人力资源和社会保障厅",
+      "published_at": "2026-12-28T16:50:04+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "关于注销劳务派遣经营许可的公告-通知公告",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE40a2tnVWN1cXVwVFlMcEM3eTBwOGtHTE95VlZGdlpMd2RGa2p0OHYtZlBYUmRVR2cwakJTT25oYk5IdVV4a0luaFVEaE9GTDNtQVdhcnNNMzZSdVNHZGFkYmZ3ZUJiemxhSWwxQXZ1S2NJa204bXc?oc=5",
+      "source": "沈阳市人力资源和社会保障局",
+      "published_at": "2026-12-28T13:40:29+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "江苏省政府党组会议和常务会议召开",
+      "url": "https://mp.weixin.qq.com/s/ZNk2CBd6liQ_yvFLDdCRoA",
+      "source": "江苏省人力资源和社会保障厅",
+      "published_at": "2026-12-28T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "江苏省",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六",
+      "url": "https://hrss.hlj.gov.cn/hrss/c111735/202612/c00_32008385.shtml",
+      "source": "黑龙江省人力资源和社会保障厅",
+      "published_at": "2026-12-28T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "新华社北京12月25日电 题：坚持统筹近中远 一体贯通谋发展——学习领会中央经济工作会议精神述评之六 日前召开的中央经济工作会议，将“统筹近中远期问题”列为做好明年经济工作要把握好的重大问题之一，提出“要一体贯通落实年度计划、五年规划和长期战略”。 这一部署既有深层次战略考量，也有现实针对性，体现了对发展规律的深刻把握，蕴含着我们党领导经济工作的重要方法论。 当前，我国经济运行出现许多新变化，国际形势演变深刻影响国内发展，国内稳增长、促转型、优结构等多重任务叠加交织。形势越复杂，越要树立立足长周期的系统观念，坚持近中远期一体贯通谋划发展。 饱含抓当下、谋长远的辩证思维，承载接续奋斗、久久为功的治理逻辑，近中远三者并非时序上的简单排列，而是环环相扣的有机整体。立足近期，稳定经济增长，为转型发展筑牢根基；瞄准中期，推动结构转型，为持续增长积蓄势能；胸怀远期，主动引领未来，擘划长远蓝图，推动中国式现代化行稳致远。",
+      "channel": "official_web",
+      "region": "黑龙江省",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "202612期南京市职业培训相关补贴发放名单公示",
+      "url": "https://rsj.nanjing.gov.cn/njsrlzyhshbzj/202612/t20261228_6077952.html",
+      "source": "南京市人力资源和社会保障局",
+      "published_at": "2026-12-28T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "202612期南京市职业培训相关补贴发放名单公示，详见附件。公示期为7天，自2026年12月28日至2027年1月3日。 附件：202612期南京市职业培训相关补贴发放名单公示（单位申领） 主办单位：南京市人力资源和社会保障局 支持单位：南京市城市数字治理中心 苏ICP备05004952号-7 网站标识码：3201000044 苏公网安备 32010502010227号",
+      "channel": "official_web",
+      "region": "南京市",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "养老福利直达，暖心服务到家！雄安这三项养老补贴别错过",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ0JpYjNTb29JZDdHWV9yVVd2NjZhWnl2aUZ0M3RremZsQTB1a1ViUUhKbEs1VTc3eEMwanZHdU9uWEFYcjhTTjB1WU5ZYmw4Sk9hZHYtYkttUHZFdXhITDZtd0pSR2MyZlAtVTN6NGFybXFycTdSMllxaXI2QVdwSw?oc=5",
+      "source": "中国雄安官网",
+      "published_at": "2026-12-28T17:26:28+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
       "category": "policies",
       "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "人社",
-        "养老金"
+        "人社"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "灵活就业交社保有多难？政策调整，不能忽视他们的承受能力",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1sSUVNLU9mYlBzNWtZZnNxd2Z6T0tsdkN5TF9ZZ2VzTmRyT1M2RFhtUW9JdUtlOUh6WjFacWpTU1dWZFYwRDd1ZUtURW1KUXN3X01j?oc=5",
-      "source": "网易新闻客户端",
-      "published_at": "2026-12-29T04:24:06+08:00",
+      "title": "@沈阳灵活就业人员，请及时完成本年度养老保险缴费",
+      "url": "https://rsj.shenyang.gov.cn/xwzx/rszxd/202612/t20261228_5139055.html",
+      "source": "沈阳市人力资源和社会保障局",
+      "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
-      "category": "policies",
-      "score": 38.0,
+      "channel": "official_web",
+      "region": "沈阳市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 58.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "社保",
+        "人力资源和社会保障",
+        "社会保障",
+        "养老保险",
         "灵活就业"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "2027年1月起，湖南438期补贴性职业技能培训班将陆续开班",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbEU5UGVuVDQtdVdnd0lpbjN3OHFYZ0NKUnZveDh5RDVrUmVDUHBsaDdHdFZ4cXAyUWl5bWFyT2NMdVFuQTliQnFnRFg2Zk1OX3FQWW9feVhxdXpUWnZuZ2lLb0R6dXR6VnhXOHZjQnlYQU1iR1NYR09kMldNamdsbG5yV0RGY19B?oc=5",
-      "source": "搜狐网",
-      "published_at": "2026-12-29T04:05:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "policies",
-      "score": 33.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "技能培训",
-        "职业技能"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "明年起，河南调整社保费缴费年度！",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYVlEMmg0UzBsb0VmWFM5MkxlcV85b2hvSWNuaVktZDhoa3ZMUGJlT1hGR3ktT1VuUktlcEk1VkNYbjlYMWdGcHc0aUxTV3BaNjVGTGc0QXd2eHNoS2lYNlllREVFd01QTGZpclJjWXc3dEhyT3E1TFVLVVhlanBtemJVSUkxUGRfSVYtX2lwRFIxV2JCdDdaODl1NHVyTnpObFpHT3hGMWExZl9NX1VzdnV6ZThweVZ0cGZQZ3EzU2doNlkzWDhnNkFHREFuVGR5ZDFFU3NOVG1sUQ?oc=5",
-      "source": "新浪财经_金融信息服务商",
-      "published_at": "2026-12-28T21:30:41+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "policies",
-      "score": 28.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "社保"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "经济年会定调提高养老金，调整将更多向待遇较低群体倾斜",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBvYkd3ZHNHX3doeGs1Y3BjVlV1UFBtclVtVmFHNndCR0hmalU0aXp0UExOb01oOHRXeW11NjBlaDNIVnR3WklzNFRwOVFVRzhxTFJvT1Q1UGkwWTYtRVR5RkYxNnFGcVVSX2JINXVIMXpuUQ?oc=5",
-      "source": "新浪网",
-      "published_at": "2026-12-28T20:10:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "policies",
-      "score": 28.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "养老金"
       ],
       "is_expanded_window": false
     },
@@ -146,12 +297,150 @@
       "snippet": "",
       "content_excerpt": "",
       "channel": "google_news",
+      "region": "",
+      "source_type": "media",
       "category": "practices",
       "score": 55.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
         "人社",
         "新就业形态"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "张家港市：多点发力，推动社保“就近办”走深走实",
+      "url": "https://hrss.suzhou.gov.cn/jsszhrss/qxdt/202612/375f7034e06646d29204de124905be8e.shtml",
+      "source": "苏州市人力资源和社会保障局",
+      "published_at": "2026-12-28T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "苏州市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社保",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "高频问答 | 工伤保险经办业务，系统升级后这样办！",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYTBidk5SbTBSM0xsbDJZS2pXQUhoY0sxcTNPWkZmbDNLQTdfOWtSTk1pcUhpVlZkbllPTnhyeDMxSHlyVDhaaktORk1RLU1ydV9XWS0wb0x6M00wM2VEOEFvSENRZWxCc0Q0UEk5azZYb0VjTVYxbFVTUGZ5Q05faWhmUDlSWUpybFJ4NDJQTV9ZcmlhOVE?oc=5",
+      "source": "济南市人力资源和社会保障局",
+      "published_at": "2026-12-28T11:19:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障",
+        "工伤保险"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "忘记“单位社保网上服务”系统（https://sipub.sz.gov.cn/hsoms/）的单位编号和密码怎么办？",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbzI2LVBYZ2pDTWVzUWFZT0luNzNMdVQyVUpTS3NsUncxTHUyRGZIUF9Zb3ByTVY5b1A2dG9pUG5oSGNPallSQ0hZcjQ4YmpscDlCUHdDQVh4ZGZYR0cwckhXSDMtdmI2bG41c2NwWGFnV3FDTUNFam5QSTFTLTJSRw?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2026-12-28T09:46:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社保",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "办理了养老保险转移申请后，如何查询转移进度？",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeW9WQUhxR1gzS0pqcUNIQl91dVRPU00yVVdhc2FjUVFtMEFPV2J6bVhnSndKZXI1RExIZkc3UGJyWk13LTNwSU1NV2dpeVh1elU5RHBQRWVGZ3pjMEZFMTE0aFo3eGNBSDc0a1RjTXdnRUNtTlVBOGpmU1YwaVUxdkJMbFpadw?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2026-12-28T09:45:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障",
+        "养老保险"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "仲裁公告 - 深圳人力资源和社会保障局",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EbEstV2RoU1p4aGtrZUpONVBZYzc1aEFJSEpEZVhEQ2ZlUHBaRVhGM1F6SHZBS3JHMnF2azlkbjF5bXlMTVNhRTBBamFQaTBsWVdJTEl4d1NwQ2ZhQUdEQ21NbzF1eTl4andnNWVBOGpRclZIM0E?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2026-12-28T17:35:22+08:00",
+      "snippet": "仲裁公告 深圳人力资源和社会保障局",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "深圳市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "广州市人力资源和社会保障局举办2026年度政务公开工作培训",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5EczllUEc3OWpoQ09zb0tmaWh3R281Vkw1c1ExSms0aVRqdlR6aFcweXRENHJINFYyeHRyOHN6eVdkN1RsRzJpSzF5MldRdUhsMnFCSXN4Q3JFNndMWnhHekkzeU91TjlFY1E?oc=5",
+      "source": "广州市人力资源和社会保障局",
+      "published_at": "2026-12-28T17:14:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "广州市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "广东省人社厅网上服务平台",
+      "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQN25fMjE1a1NqT3c5ZEJoaHJ1WWI2SWRHbm9BMzZWLVJBY2pBMW1GTkp3XzhIT3JRYW5YVkgxdUx1TnV6LXZaX1hoTTNsQXlDT1pSSmNZdHlrdngyX1RSTnZzZTlNWXphMmxwSm5NeS1oZzR3aGdoUnhVQV9OSk56Snc0MjRuVVo3d243eXliNEpRSVhhUHJxZkE2c2lqRjQtR2hiT1YtQWkyN09VaTk0cTFBS1BNM1NkUlZsTVB3WUthS0o5Ym93dVhBLWItMDNkSkN5REc3RTU0V1RCRDNzRnNEWmJlQi13eldrZTBJb3NTc0F5aUtsMTdGY3A5U1pfbDFKTl9fYVVuWlRyNm1yQXlSaURFRk9oNEFCS0toMDQ?oc=5",
+      "source": "广东省人社网上服务平台",
+      "published_at": "2026-12-28T14:54:52+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "广东省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 43.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
       ],
       "is_expanded_window": false
     },
@@ -163,6 +452,8 @@
       "snippet": "",
       "content_excerpt": "",
       "channel": "google_news",
+      "region": "",
+      "source_type": "media",
       "category": "practices",
       "score": 42.0,
       "matched_ai_terms": [],
@@ -180,6 +471,8 @@
       "snippet": "",
       "content_excerpt": "",
       "channel": "google_news",
+      "region": "",
+      "source_type": "media",
       "category": "practices",
       "score": 42.0,
       "matched_ai_terms": [],
@@ -190,275 +483,230 @@
       "is_expanded_window": false
     },
     {
-      "title": "人社部发布重要提醒",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0xSWJlQ0VBZl8wQXl2VmlqdmVDSGIydHl4T1VfODg4QUN0c3ZidXFCWmFrYWhQTEtvZnRUbVBENXBHeDBqdlpSRWFPcmE?oc=5",
-      "source": "凤凰网",
-      "published_at": "2026-12-28T15:05:00+08:00",
+      "title": "广东环境保护工程职业学院2026年第一批拟聘用事业编制高层次人才名单",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Dd0c0MnRhZ3lYSVB1XzJ5Z1RJYkpSOU4yU0w2MFpiaWE5bHp1VTZ4MXR4WTlIU243TzNKZzlBX0hwSXc4WWJaSjF2T05ueFhEUkJfU3U2RTNiMGp4VmxSUVA5eHZjUWo1dkE?oc=5",
+      "source": "广东省人力资源和社会保障局",
+      "published_at": "2026-12-29T05:52:06+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web_index",
+      "region": "广东省",
+      "source_type": "web",
       "category": "practices",
-      "score": 37.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "人社"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "“一把手”走进12345热线｜本周二，包头市人社局“一把手”上线",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zRE1uZ01iQXhoZkZQVkxjN3JScXgxWHdMLU9OSkF2SlhEUnFrTk5QZHViUEx6TnowMDRKUXVSU2tnV09vNzJpeTg4MFVEUmdTSWh0ajIwWVpFdzNTN1BWTkV0ODhpUVo5?oc=5",
-      "source": "包头新闻网",
-      "published_at": "2026-12-28T09:24:20+08:00",
+      "title": "合格人员名单",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1wbW5LdXBBUDZ0OEZobmhDdFV5d2dIMmNnbzNsQXlmbXFjeTF1QVFPbEdiYWJOeWFCQnNnRlp1MjBtb1RPemhNZ1BiYi1uYVJLeXBUN1F0eWNDZG1fYjhGZmQ5VTBuNzFMNzRXQ0h3?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2026-12-29T05:24:23+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
       "category": "practices",
-      "score": 37.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "人社"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "29.75万元欠薪全部追回，第一时间发放到农民工兄弟手中",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUUEtdHNPSUtUZWNXSWY1QXBPeGFPUWdlaUZrekVFVTFQMzRna09SU21yT0lnZWZxcFFaM2dXamRnQzA4TTBJRFdRMGhYNlR4c1pNRUNJYnpUOXVmalVHQ3lsYkQzelpkbHJGY2pZazBSUzZ0V19pTVlpYkhOR0RJUg?oc=5",
-      "source": "北京日报",
-      "published_at": "2026-12-28T11:06:28+08:00",
+      "title": "喜报！广东57名个人、3个集体获全国表彰",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45a0pNUnFpTWtUOGFIcU96czZfLUt3X2UxMU1oUVV5UGJsdldWUk1laUpPRUV6QWYwQ2taYzlfR1hEUXJzUjA4VGcxRzJjQW1YMFEydUNkb0ZzS3NYMHZVUDNwem1mQXBrOXNwdlozMA?oc=5",
+      "source": "广东省人力资源和社会保障局",
+      "published_at": "2026-12-28T18:21:18+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web_index",
+      "region": "全国",
+      "source_type": "web",
       "category": "practices",
-      "score": 28.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "欠薪",
-        "农民工"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "李良汪促按机制调升养老金残疾金",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY1RFMktfSGE5a05FbXFjOVl1ZGtNUjFOVkJtZVkwVVQwTEdIY2dzSVpaeGVyTzVyNVpSejVfMm5KMUtfWlU5RVZETFBBUm1FT05rVU9ORWEtT0E3OGlCeEwzVHZfVnNkZUlDMHVKNTJoX05URDlCb2hpU29MdDhoeXJDVUZod3RNRzE2VGhHS2lkeXFOeWFpQURrNFBCSE0?oc=5",
-      "source": "TDM",
-      "published_at": "2026-12-28T18:38:00+08:00",
+      "title": "2026年度事业单位人事统计工作有关资料",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5EUjhiQmFlVndmeUhEOUhkQjZqOFNPTkExYXhORHJBVk5vTzBsQXdiLTF2YjVrRHQ4MUZDWWhxWjJmYWlrQ055cVVhNUxEYzFoSUNFZGxCYklmZkE3WEppcUtCSGZCWG1ITUNoVHk1cw?oc=5",
+      "source": "广东省人力资源和社会保障局",
+      "published_at": "2026-12-28T18:21:17+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "关于全国钢铁工业先进集体和先进个人推荐对象的公示",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBBc1R4MXJoWmYxUjNxME5OX2VpdVR5RkozcjZ0TnBobjRpMm96MlBOaHB4SmJ5VWlsYWZRVW5JdXpqZXVmRUVkbjVraFlkUVRUVmt0NFJpRjlmMnhQZU50QXEwZ0Z0ZW9xclpmMjNBaw?oc=5",
+      "source": "福建省人力资源和社会保障厅",
+      "published_at": "2026-12-28T17:29:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "全国",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "试用期因个人原因辞职，要付违约金吗？答案看这儿",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKYmRvYmNVZHdvRGwxRG40MUVfR0c0VmFWZWFYX2hINGdNMDYwbkY1cThubjNCRkxVVTZheWkySFBzOGo5RTNCd2NydWFESDJmeGhuNUVVam9xODgyX20ycVVWc3Z0Q0EzODQxTVFIS2p2WkxKTVE?oc=5",
+      "source": "辽宁省人力资源和社会保障厅",
+      "published_at": "2026-12-28T16:50:04+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "2026年度原由教育部门负责管理“X证书” 机构及企业自主评价机构备案评估结果公示",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9PVnFDaE1VdEkxd09wLVhXMmx4aDI3d1hhcTV5OUh1TFpDNlJBODUyeFY3bkdPZy1RS3hhVGE0UTB6Wmo5M1hFM001YmowUEh4TExLampmNlM5d2Y4WTJDanVsN0tlUQ?oc=5",
+      "source": "吉林省人力资源和社会保障厅",
+      "published_at": "2026-12-28T15:49:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "近期人事任免",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCenVlVVoyX29SZXAzOHE0OFVwSnZJRVRjUFN1RVFTaHgzNEZLeEJoRkdhUlVRU0liODNMNEZoSmwzaWZGNmM1N1BhbEhISWVxRDRVM3d1Y01HS1dkODZsMW4weGZoSEVQTm5CcTRiV2Q?oc=5",
+      "source": "东莞市人力资源和社会保障局",
+      "published_at": "2026-12-28T15:29:15+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "12月28日，人社部、财政部公布关于2026年度调整退休人员基本养老金的通知了吗？",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0wYi1aZk12N1hySFRHVi15R3owbzg4dW5uZjdGQTdPcTVMU1N2QzdRT05vTC1xUjVpcGozaHExeDJnU2hjSm96YXBqalVBTEZiSmhR?oc=5",
+      "source": "网易新闻客户端",
+      "published_at": "2026-12-28T15:13:40+08:00",
       "snippet": "",
       "content_excerpt": "",
       "channel": "google_news",
-      "category": "practices",
-      "score": 27.0,
+      "region": "",
+      "source_type": "media",
+      "category": "policies",
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
+        "人社",
         "养老金"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "贵阳贵安14个零工市场今年发布岗位近7万个",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4NWFGSy1jN2o5YjBNbUFiVHpTSUgyM2d6dFZDNUNzZjNZVjZlS2k0b0JFQVdMZHJZQjlYQk83eVhZUFQ2ei1RN2wyTjlnS2tieU1qVkdB?oc=5",
-      "source": "QQ News",
-      "published_at": "2026-12-28T15:18:27+08:00",
+      "title": "总书记的人民情怀 “促进民营经济健康发展、高质量发展”",
+      "url": "https://rsj.sh.gov.cn/tgwyrsb_17088/20261228/t0035_1445437.html",
+      "source": "上海市人力资源和社会保障局",
+      "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web",
+      "region": "上海市",
+      "source_type": "web",
       "category": "practices",
-      "score": 27.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "零工市场"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "技能送上门 饭碗稳在手—— 永州特色技能培训激活家门口灵活用工市场",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZVVFSUJaM2ZERXBmcUNlZUJrSVhSYXZlTWk5Tm5sQ2oyNHVta0pFWGtxc25HbTdvcVhKdExlV0hqSlM0ekFubkRLUWtEOU1hMVNhbktuX2IzMGsyYS1lQVNfLTZESXpWQXYyX3VnRGxNaFQ0VndJcGU0OG10NXdPanZtNjRpY0ZX?oc=5",
-      "source": "永州市政府",
-      "published_at": "2026-12-28T10:02:00+08:00",
+      "title": "江苏八大行动送出百万就业岗位",
+      "url": "https://jshrss.jiangsu.gov.cn/art/2026/12/28/art_78497_11880389.html",
+      "source": "江苏省人力资源和社会保障厅",
+      "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web",
+      "region": "江苏省",
+      "source_type": "web",
       "category": "practices",
-      "score": 27.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "技能培训"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     },
     {
-      "title": "郑功成：我为什么不赞成基本养老保险“多缴多得”？",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Ea2JHUlRxQnNEcEJpREY5cVhvZ1ZyRnJ6TGFDSXNDRzJhNGc0RTctUUJIMXl3dllBMWRoMXlUOGcySVkyWmVlaFF1Unl4TkkwOEpZdWpR?oc=5",
-      "source": "QQ News",
-      "published_at": "2026-12-29T07:00:06+08:00",
+      "title": "朱从明赴盐城专题调研家政服务业发展 更大力度落实就...",
+      "url": "https://jshrss.jiangsu.gov.cn/art/2026/12/28/art_78497_11880307.html",
+      "source": "江苏省人力资源和社会保障厅",
+      "published_at": "2026-12-28T12:00:00+08:00",
       "snippet": "",
       "content_excerpt": "",
-      "channel": "google_news",
+      "channel": "official_web",
+      "region": "江苏省",
+      "source_type": "web",
       "category": "practices",
-      "score": 23.0,
+      "score": 40.0,
       "matched_ai_terms": [],
       "matched_domain_terms": [
-        "养老保险"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "我县手工钩针免费技能培训活动开班",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONy1zNURMU3h4a05TaXkySjJjb3BVa1QtcDBsRFFiS0Zsd1JwQ1pSUEVSdlptSlNUX0gzOGZPUUE2Z09JdnhNVEhSLTZJWTg1bkc2Zi1LVkRqZVRXUGJUakU5Nlk5NTE1S18tZXVfel9yQUNJRFdvbEJZR0tCZTROeV9OMzh6ZE40SjdxUg?oc=5",
-      "source": "搜狐网",
-      "published_at": "2026-12-28T19:44:49+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "技能培训"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "杨浦区就业服务活动本周预告（2026.12.31）",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9DdlloR1ZLdnVtTEl2bUVaY2h2V0JZREFLb1RnRWdDTmJGMl9SZHk1VXpLTHNwNVRQUEt0THBGd3cySWdKQ1d2ZmxCRHl0MnpuSHZLdEVFRmpHLThZb1F0OXJtWmFVRm1tWEZwZQ?oc=5",
-      "source": "杨浦区人民政府",
-      "published_at": "2026-12-28T18:46:31+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "就业服务"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "豫籍务工人员服务站落户惠州！ 豫惠两地人社开启常态化劳务协作",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONUI5ckpQa0RuZWxiQXB4cWhJV0NGZmFLMEJ2MUJ5N1RUalFSNzA0VGhfYUFsUV9hOGd6YXJUMlNRSXVTN0N6X0ZDOVM2V2NwVVF1QnNFMEFqZGVaWGwxM0NVVnZUUkxUWGRIQzB0d0ZDYTlQNWlZUUdXUGV6ZkxfY3VVeS01X2V5dXVTMg?oc=5",
-      "source": "21财经",
-      "published_at": "2026-12-28T17:44:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "人社"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "51社保「橙领BPO」列入「忠县服务」十大特色品牌",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1SeS1kZWxTeTF4Z0hXUnJfTm5td3RueEtjaDhTbzNzMnRHSWdNajM4cmxydk9EY3M4LWlYR245NkJiV1ZlQV9wdi1uUFF4dDVj?oc=5",
-      "source": "凤凰网",
-      "published_at": "2026-12-28T16:45:06+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "社保"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "事关养老金发放，紧急提醒",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1MSnVYQWlfaklueVVnMktGOTBuS0dmaUc0VmhfQ0ZlMTI3RHNxZGx4bi0wWWdYWnp6UlloNlVzUDlVeXQyMmRHV2ZjZUs?oc=5",
-      "source": "凤凰网",
-      "published_at": "2026-12-28T15:51:24+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "养老金"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "深圳一天公示7张罚单：挂靠代缴社保！按1000元/人罚款",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTXpYTEppSno5V0p3aF9aUnp6YUt2WEtvbGVzNzg1VklUR2tVaGVrSy10S1NKb3p0VnktYWZTWGZubjYyRWtpR3RHM2lFUWZ1Qm9ScENZelN0WkpCLWpySWJ5S2ozc3JEOGc2Y2czak5zRlRCQ2hORUptem9mZWhVek9BQTg3dl82?oc=5",
-      "source": "搜狐网",
-      "published_at": "2026-12-28T15:27:35+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "社保"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "河北宁晋：直播探岗进工坊 就业服务到身旁",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1jcTFPYm5Hbk9fWTk5c3h5REpXZDd1dGV1VjBPSE1fZVFvME5WLTh0SXFRd2VsQVlvX3FqZG9HNENGdjR3d0xGTHpXZFBlSkVXZVBjTmprRmw4QlNLWjNYOHBDNUhmYUZuYlVRSmVEOWNWT3c2QVl2OWRyVVo?oc=5",
-      "source": "中国日报网",
-      "published_at": "2026-12-28T14:22:59+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "就业服务"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "5100余人入场 兰州新区这场招聘会人气十足",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wdFpoQVZ5blp0MUVETW1oODg4eDdRbGdmTFhEVXp4WlU0YVJ2eWF0RmFVTEsyVGxjdm5DZGdJWF9lSUlGNWFsTHlfdEZXOEt4UjFRMVFWV1FuNFlNSW05QzN1djJ2ZWxlM1FBbWc3ZENNRFU?oc=5",
-      "source": "每日甘肃网",
-      "published_at": "2026-12-28T08:38:00+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "招聘会"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "从职业技能到创收能力",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5wSHdHSWZvTmI1S1VIN250MThFa2o5ZUlWRV9Ua2RZVlFTRUEwREtuWWxmVVJGTTVocERkRTJNUWpYRnAwd1dkeU1tTmw1UkZOeTJoMzVGQnh2dG0zVGhURkdWMV9FNmFGR2NzbUZvUkFUQnc4aUFWMWEzWWw3dEU?oc=5",
-      "source": "Vietnam.vn",
-      "published_at": "2026-12-28T04:53:32+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "职业技能"
-      ],
-      "is_expanded_window": false
-    },
-    {
-      "title": "欠薪“动态清零” 工资按时足额到手",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE95ZFFHTVhlZmo5enlLTFB4YWdHU3dESTBVZEdWdVB6Yy1qUDBDRzVIWDNkTnlBVkpsMEpUbjZIMjJtZVlNMzRmQl9KYjA0NGVYMkQ0R0s3RHJIT2diYXZYVUlkOTRKV0h0aGc?oc=5",
-      "source": "四川日报",
-      "published_at": "2026-12-28T03:54:07+08:00",
-      "snippet": "",
-      "content_excerpt": "",
-      "channel": "google_news",
-      "category": "practices",
-      "score": 23.0,
-      "matched_ai_terms": [],
-      "matched_domain_terms": [
-        "欠薪"
+        "人力资源和社会保障",
+        "社会保障"
       ],
       "is_expanded_window": false
     }
