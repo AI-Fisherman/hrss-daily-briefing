@@ -15,7 +15,7 @@ import time
 from email.header import Header
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from email.utils import formataddr
+from email.utils import formataddr, formatdate, make_msgid
 from typing import Any
 from urllib.parse import quote_plus
 
@@ -158,11 +158,14 @@ def build_email_message(
     archive_url: str = "",
     from_name: str = "全国人社AI早报",
 ) -> MIMEMultipart:
-    """构造同时包含纯文本与 HTML 版本的标准 MIME 邮件对象。"""
+    """构造同时包含纯文本与 HTML 版本的标准 MIME 邮件对象（含完整 RFC 5322 头部适配 163/企业邮箱）。"""
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = Header(f"📰 {report.title}", "utf-8").encode()
+    msg["Subject"] = Header(report.title, "utf-8").encode()
     msg["From"] = formataddr((Header(from_name, "utf-8").encode(), smtp_user))
     msg["To"] = ", ".join(recipients)
+    msg["Date"] = formatdate(localtime=True)
+    domain = smtp_user.split("@", 1)[1].strip() if "@" in smtp_user else None
+    msg["Message-ID"] = make_msgid(domain=domain)
 
     plain_text = report.markdown_content.strip()
     if archive_url:
