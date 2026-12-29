@@ -1,0 +1,466 @@
+{
+  "target_date": "2026-12-28",
+  "generated_at": "2026-12-29T16:35:15.895496+08:00",
+  "title": "全国人社动态与AI赋能早报（2026-12-28）",
+  "used_llm": false,
+  "llm_provider": "fallback-rules",
+  "stats": {
+    "raw_collected": 163,
+    "channel_counts": {
+      "google_news": 163,
+      "bing_news": 0,
+      "official": 0
+    },
+    "primary_window_count": 27,
+    "selected_count": 27,
+    "used_expanded_window": false,
+    "ai_cases_count": 1,
+    "policies_count": 6,
+    "practices_count": 20
+  },
+  "items": [
+    {
+      "title": "提供约1200个岗位 成都这场招聘会聚焦人工智能产业链",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1td0htUU1EZUV4VnVaYU1ydkk1MGlBNVYxQlZvYmwxRUVZOUJ4TTMybS1qbHZyWHJIaTJIQ3AyamNNRll6cldOUTlrZW5hdw?oc=5",
+      "source": "川观新闻",
+      "published_at": "2026-12-28T17:24:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "ai_cases",
+      "score": 81.0,
+      "matched_ai_terms": [
+        "人工智能"
+      ],
+      "matched_domain_terms": [
+        "招聘会"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "人社部：警惕冒充社保工作人员以“高额养老金”名义实施诈骗",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5WU0huUlJMUWxOMUlVazNCUUI0RXJpTzc3OWFvWkZqN1JQcmlUcnVRU1dva2xKMmdnS1d6cjVLQm9kTDV1SlpfaUt3?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-28T15:00:21+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 52.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "社保",
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "12月28日，人社部、财政部公布关于2026年度调整退休人员基本养老金的通知了吗？",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0wYi1aZk12N1hySFRHVi15R3owbzg4dW5uZjdGQTdPcTVMU1N2QzdRT05vTC1xUjVpcGozaHExeDJnU2hjSm96YXBqalVBTEZiSmhR?oc=5",
+      "source": "网易新闻客户端",
+      "published_at": "2026-12-28T15:13:40+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "灵活就业交社保有多难？政策调整，不能忽视他们的承受能力",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1sSUVNLU9mYlBzNWtZZnNxd2Z6T0tsdkN5TF9ZZ2VzTmRyT1M2RFhtUW9JdUtlOUh6WjFacWpTU1dWZFYwRDd1ZUtURW1KUXN3X01j?oc=5",
+      "source": "网易新闻客户端",
+      "published_at": "2026-12-29T04:24:06+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 38.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保",
+        "灵活就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "2027年1月起，湖南438期补贴性职业技能培训班将陆续开班",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbEU5UGVuVDQtdVdnd0lpbjN3OHFYZ0NKUnZveDh5RDVrUmVDUHBsaDdHdFZ4cXAyUWl5bWFyT2NMdVFuQTliQnFnRFg2Zk1OX3FQWW9feVhxdXpUWnZuZ2lLb0R6dXR6VnhXOHZjQnlYQU1iR1NYR09kMldNamdsbG5yV0RGY19B?oc=5",
+      "source": "搜狐网",
+      "published_at": "2026-12-29T04:05:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 33.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "技能培训",
+        "职业技能"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "明年起，河南调整社保费缴费年度！",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYVlEMmg0UzBsb0VmWFM5MkxlcV85b2hvSWNuaVktZDhoa3ZMUGJlT1hGR3ktT1VuUktlcEk1VkNYbjlYMWdGcHc0aUxTV3BaNjVGTGc0QXd2eHNoS2lYNlllREVFd01QTGZpclJjWXc3dEhyT3E1TFVLVVhlanBtemJVSUkxUGRfSVYtX2lwRFIxV2JCdDdaODl1NHVyTnpObFpHT3hGMWExZl9NX1VzdnV6ZThweVZ0cGZQZ3EzU2doNlkzWDhnNkFHREFuVGR5ZDFFU3NOVG1sUQ?oc=5",
+      "source": "新浪财经_金融信息服务商",
+      "published_at": "2026-12-28T21:30:41+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "经济年会定调提高养老金，调整将更多向待遇较低群体倾斜",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBvYkd3ZHNHX3doeGs1Y3BjVlV1UFBtclVtVmFHNndCR0hmalU0aXp0UExOb01oOHRXeW11NjBlaDNIVnR3WklzNFRwOVFVRzhxTFJvT1Q1UGkwWTYtRVR5RkYxNnFGcVVSX2JINXVIMXpuUQ?oc=5",
+      "source": "新浪网",
+      "published_at": "2026-12-28T20:10:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "policies",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "自治区人社厅实施五项专项行动 推动新就业形态劳动者权益保障提质增效",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Ob2JxLXVzU18zelZyUDFUNFlUZGdHYWJXZWhwSzZ6VFhmZFk2NkEzZzM2N2ZSbGNONVJwbjdLZHlfU1NlS1EzSXZMcldTTUFpVXFvb1plS2xkaE5fY2V0d3ZxX1pndy1LWVdjaTUweHV2OHN3MVE?oc=5",
+      "source": "www.nxshgzb.gov.cn",
+      "published_at": "2026-12-28T10:04:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 55.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "新就业形态"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "人社部点名3款养老APP涉诈 警惕高额养老金骗局",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UU1lNYXBnelYxLTR6WUFaUHVXUXJTN3ppQ3pqRkRnSGoxcTJabHRLZTQyd3c0M2lYTnBVRlB3NnVLNGxCSy0ybzBXeXZLTkRxS0Y3STF1VXpoWWlUUVJuTXB5MW5pQVVnYlpUZFFmd2s?oc=5",
+      "source": "中华网新闻",
+      "published_at": "2026-12-28T09:50:38+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 42.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "最近的新爱好：在人社局上技能培训班（免费）",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1rOEpSaW5JVkpnYnF6WGU0VGRRNUxUaTBqMkRBUjFFOXV0XzZ0VmRSVl9VaHVzMmpHZHpyVlR0bkxhaUR5cGVqMGdsQVEwa0hfSlIwdGZiVDdhOFNWWWd0aFFKUGladk1B?oc=5",
+      "source": "中国新闻网",
+      "published_at": "2026-12-28T07:48:54+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 42.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "技能培训"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "人社部发布重要提醒",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0xSWJlQ0VBZl8wQXl2VmlqdmVDSGIydHl4T1VfODg4QUN0c3ZidXFCWmFrYWhQTEtvZnRUbVBENXBHeDBqdlpSRWFPcmE?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-28T15:05:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 37.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "“一把手”走进12345热线｜本周二，包头市人社局“一把手”上线",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zRE1uZ01iQXhoZkZQVkxjN3JScXgxWHdMLU9OSkF2SlhEUnFrTk5QZHViUEx6TnowMDRKUXVSU2tnV09vNzJpeTg4MFVEUmdTSWh0ajIwWVpFdzNTN1BWTkV0ODhpUVo5?oc=5",
+      "source": "包头新闻网",
+      "published_at": "2026-12-28T09:24:20+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 37.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "29.75万元欠薪全部追回，第一时间发放到农民工兄弟手中",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUUEtdHNPSUtUZWNXSWY1QXBPeGFPUWdlaUZrekVFVTFQMzRna09SU21yT0lnZWZxcFFaM2dXamRnQzA4TTBJRFdRMGhYNlR4c1pNRUNJYnpUOXVmalVHQ3lsYkQzelpkbHJGY2pZazBSUzZ0V19pTVlpYkhOR0RJUg?oc=5",
+      "source": "北京日报",
+      "published_at": "2026-12-28T11:06:28+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "欠薪",
+        "农民工"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "李良汪促按机制调升养老金残疾金",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY1RFMktfSGE5a05FbXFjOVl1ZGtNUjFOVkJtZVkwVVQwTEdIY2dzSVpaeGVyTzVyNVpSejVfMm5KMUtfWlU5RVZETFBBUm1FT05rVU9ORWEtT0E3OGlCeEwzVHZfVnNkZUlDMHVKNTJoX05URDlCb2hpU29MdDhoeXJDVUZod3RNRzE2VGhHS2lkeXFOeWFpQURrNFBCSE0?oc=5",
+      "source": "TDM",
+      "published_at": "2026-12-28T18:38:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 27.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "贵阳贵安14个零工市场今年发布岗位近7万个",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4NWFGSy1jN2o5YjBNbUFiVHpTSUgyM2d6dFZDNUNzZjNZVjZlS2k0b0JFQVdMZHJZQjlYQk83eVhZUFQ2ei1RN2wyTjlnS2tieU1qVkdB?oc=5",
+      "source": "QQ News",
+      "published_at": "2026-12-28T15:18:27+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 27.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "零工市场"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "技能送上门 饭碗稳在手—— 永州特色技能培训激活家门口灵活用工市场",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZVVFSUJaM2ZERXBmcUNlZUJrSVhSYXZlTWk5Tm5sQ2oyNHVta0pFWGtxc25HbTdvcVhKdExlV0hqSlM0ekFubkRLUWtEOU1hMVNhbktuX2IzMGsyYS1lQVNfLTZESXpWQXYyX3VnRGxNaFQ0VndJcGU0OG10NXdPanZtNjRpY0ZX?oc=5",
+      "source": "永州市政府",
+      "published_at": "2026-12-28T10:02:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 27.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "技能培训"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "郑功成：我为什么不赞成基本养老保险“多缴多得”？",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Ea2JHUlRxQnNEcEJpREY5cVhvZ1ZyRnJ6TGFDSXNDRzJhNGc0RTctUUJIMXl3dllBMWRoMXlUOGcySVkyWmVlaFF1Unl4TkkwOEpZdWpR?oc=5",
+      "source": "QQ News",
+      "published_at": "2026-12-29T07:00:06+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "养老保险"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "我县手工钩针免费技能培训活动开班",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONy1zNURMU3h4a05TaXkySjJjb3BVa1QtcDBsRFFiS0Zsd1JwQ1pSUEVSdlptSlNUX0gzOGZPUUE2Z09JdnhNVEhSLTZJWTg1bkc2Zi1LVkRqZVRXUGJUakU5Nlk5NTE1S18tZXVfel9yQUNJRFdvbEJZR0tCZTROeV9OMzh6ZE40SjdxUg?oc=5",
+      "source": "搜狐网",
+      "published_at": "2026-12-28T19:44:49+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "技能培训"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "杨浦区就业服务活动本周预告（2026.12.31）",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9DdlloR1ZLdnVtTEl2bUVaY2h2V0JZREFLb1RnRWdDTmJGMl9SZHk1VXpLTHNwNVRQUEt0THBGd3cySWdKQ1d2ZmxCRHl0MnpuSHZLdEVFRmpHLThZb1F0OXJtWmFVRm1tWEZwZQ?oc=5",
+      "source": "杨浦区人民政府",
+      "published_at": "2026-12-28T18:46:31+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "就业服务"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "豫籍务工人员服务站落户惠州！ 豫惠两地人社开启常态化劳务协作",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONUI5ckpQa0RuZWxiQXB4cWhJV0NGZmFLMEJ2MUJ5N1RUalFSNzA0VGhfYUFsUV9hOGd6YXJUMlNRSXVTN0N6X0ZDOVM2V2NwVVF1QnNFMEFqZGVaWGwxM0NVVnZUUkxUWGRIQzB0d0ZDYTlQNWlZUUdXUGV6ZkxfY3VVeS01X2V5dXVTMg?oc=5",
+      "source": "21财经",
+      "published_at": "2026-12-28T17:44:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "51社保「橙领BPO」列入「忠县服务」十大特色品牌",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1SeS1kZWxTeTF4Z0hXUnJfTm5td3RueEtjaDhTbzNzMnRHSWdNajM4cmxydk9EY3M4LWlYR245NkJiV1ZlQV9wdi1uUFF4dDVj?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-28T16:45:06+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "事关养老金发放，紧急提醒",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1MSnVYQWlfaklueVVnMktGOTBuS0dmaUc0VmhfQ0ZlMTI3RHNxZGx4bi0wWWdYWnp6UlloNlVzUDlVeXQyMmRHV2ZjZUs?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-28T15:51:24+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "深圳一天公示7张罚单：挂靠代缴社保！按1000元/人罚款",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTXpYTEppSno5V0p3aF9aUnp6YUt2WEtvbGVzNzg1VklUR2tVaGVrSy10S1NKb3p0VnktYWZTWGZubjYyRWtpR3RHM2lFUWZ1Qm9ScENZelN0WkpCLWpySWJ5S2ozc3JEOGc2Y2czak5zRlRCQ2hORUptem9mZWhVek9BQTg3dl82?oc=5",
+      "source": "搜狐网",
+      "published_at": "2026-12-28T15:27:35+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "河北宁晋：直播探岗进工坊 就业服务到身旁",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1jcTFPYm5Hbk9fWTk5c3h5REpXZDd1dGV1VjBPSE1fZVFvME5WLTh0SXFRd2VsQVlvX3FqZG9HNENGdjR3d0xGTHpXZFBlSkVXZVBjTmprRmw4QlNLWjNYOHBDNUhmYUZuYlVRSmVEOWNWT3c2QVl2OWRyVVo?oc=5",
+      "source": "中国日报网",
+      "published_at": "2026-12-28T14:22:59+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "就业服务"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "5100余人入场 兰州新区这场招聘会人气十足",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wdFpoQVZ5blp0MUVETW1oODg4eDdRbGdmTFhEVXp4WlU0YVJ2eWF0RmFVTEsyVGxjdm5DZGdJWF9lSUlGNWFsTHlfdEZXOEt4UjFRMVFWV1FuNFlNSW05QzN1djJ2ZWxlM1FBbWc3ZENNRFU?oc=5",
+      "source": "每日甘肃网",
+      "published_at": "2026-12-28T08:38:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "招聘会"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "从职业技能到创收能力",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5wSHdHSWZvTmI1S1VIN250MThFa2o5ZUlWRV9Ua2RZVlFTRUEwREtuWWxmVVJGTTVocERkRTJNUWpYRnAwd1dkeU1tTmw1UkZOeTJoMzVGQnh2dG0zVGhURkdWMV9FNmFGR2NzbUZvUkFUQnc4aUFWMWEzWWw3dEU?oc=5",
+      "source": "Vietnam.vn",
+      "published_at": "2026-12-28T04:53:32+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "职业技能"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "欠薪“动态清零” 工资按时足额到手",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE95ZFFHTVhlZmo5enlLTFB4YWdHU3dESTBVZEdWdVB6Yy1qUDBDRzVIWDNkTnlBVkpsMEpUbjZIMjJtZVlNMzRmQl9KYjA0NGVYMkQ0R0s3RHJIT2diYXZYVUlkOTRKV0h0aGc?oc=5",
+      "source": "四川日报",
+      "published_at": "2026-12-28T03:54:07+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "欠薪"
+      ],
+      "is_expanded_window": false
+    }
+  ]
+}
