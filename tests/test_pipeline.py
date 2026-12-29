@@ -1,0 +1,144 @@
+"""核心流水线单元测试：覆盖关键词匹配、日期筛选、去重、降级早报与企微/飞书消息构造。"""
+
+from __future__ import annotations
+
+import unittest
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from src.collector import NewsCollector, _split_google_title_source, _term_in_text, _unwrap_bing_url
+from src.models import BriefingReport, NewsItem
+from src.notifier import build_feishu_payload, split_markdown_by_bytes
+from src.summarizer import generate_fallback_briefing
+
+
+class PipelineTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        with (repo_root / "config" / "sources.yaml").open("r", encoding="utf-8") as f:
+            self.config = yaml.safe_load(f)
+        self.tz = ZoneInfo("Asia/Shanghai")
+        self.collector = NewsCollector(self.config)
+
+    def test_ascii_keyword_boundary_protection(self) -> None:
+        # AI 应匹配中文上下文与独立词，不应误匹配英文子串
+        self.assertTrue(_term_in_text("AI", "浙江人社推出AI数字人客服"))
+        self.assertTrue(_term_in_text("AI", "AI赋能社保经办提质增效"))
+        self.assertFalse(_term_in_text("AI", "https://example.com/detail/mail/china"))
+        self.assertFalse(_term_in_text("RPA", "corporate announcement"))
+
+    def test_bing_url_unwrap_and_google_title_split(self) -> None:
+        raw = "https://www.bing.com/news/apiclick.aspx?ref=FexRss&url=https%3a%2f%2fwww.mohrss.gov.cn%2fa.html"
+        self.assertEqual(_unwrap_bing_url(raw), "https://www.mohrss.gov.cn/a.html")
+
+        title, src = _split_google_title_source("某省人社厅上线DeepSeek智能问答系统 - 新华网")
+        self.assertEqual(title, "某省人社厅上线DeepSeek智能问答系统")
+        self.assertEqual(src, "新华网")
+
+    def test_filter_score_and_ai_priority(self) -> None:
+        target = date(2026, 12, 28)
+        items = [
+            NewsItem(
+                title="江苏省人社厅接入大模型打造AI数字人社保顾问，办理提速60%",
+                url="https://example.gov.cn/1",
+                source="新华网",
+                published_at=datetime(2026, 12, 28, 14, 30, tzinfo=self.tz),
+                snippet="通过人工智能和智能审批实现政策找人、免申即享。",
+                channel="bing_news",
+            ),
+            NewsItem(
+                title="人社部印发通知调整2027年灵活就业社保补贴政策",
+                url="https://www.mohrss.gov.cn/2",
+                source="人社部-部内要闻",
+                published_at=datetime(2026, 12, 28, 10, 0, tzinfo=self.tz),
+                snippet="明确各地落实新政与补贴申领办法。",
+                channel="official",
+            ),
+            NewsItem(
+                title="某上市公司股票今日涨停",
+                url="https://example.com/3",
+                source="财经网",
+                published_at=datetime(2026, 12, 28, 11, 0, tzinfo=self.tz),
+                snippet="社保基金概念股波动。",
+                channel="bing_news",
+            ),
+            NewsItem(
+                title="十天前的旧人社新闻",
+                url="https://example.com/4",
+                source="新华网",
+                published_at=datetime(2026, 12, 10, 11, 0, tzinfo=self.tz),
+                snippet="人社局开展招聘会。",
+                channel="bing_news",
+            ),
+        ]
+
+        primary, expanded = self.collector._filter_and_score(items, target)
+        self.assertEqual(len(primary), 2)
+        self.assertEqual(len(expanded), 0)
+        # AI 赋能案例应排在第一位并归类为 ai_cases
+        self.assertEqual(primary[0].category, "ai_cases")
+        self.assertIn("大模型", primary[0].matched_ai_terms)
+        self.assertEqual(primary[1].category, "policies")
+
+    def test_deduplication_keeps_higher_scored_source(self) -> None:
+        a = NewsItem(
+            title="北京市人社局推出AI面试助手助力高校毕业生就业",
+            url="https://xinhuanet.com/a",
+            source="新华网",
+            published_at=datetime(2026, 12, 28, 9, 0, tzinfo=self.tz),
+            score=90.0,
+        )
+        b = NewsItem(
+            title="北京市人社局推出AI面试助手助力高校毕业生就业！",
+            url="https://other.com/b",
+            source="某转发号",
+            published_at=datetime(2026, 12, 28, 10, 0, tzinfo=self.tz),
+            score=60.0,
+        )
+        deduped = self.collector._deduplicate([a, b])
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(deduped[0].source, "新华网")
+
+    def test_fallback_briefing_and_wecom_byte_splitting(self) -> None:
+        target = date(2026, 12, 28)
+        items = [
+            NewsItem(
+                title=f"省市人社AI智能服务案例第{i}条：运用人工智能大模型优化社保经办",
+                url=f"https://example.gov.cn/{i}",
+                source="人民网",
+                published_at=datetime(2026, 12, 28, 15, 0, tzinfo=self.tz),
+                snippet="通过大模型智能问答与静默认证机制显著提升群众办事满意度。" * 3,
+                category="ai_cases",
+                matched_ai_terms=["AI", "人工智能", "大模型"],
+            )
+            for i in range(1, 12)
+        ]
+        md = generate_fallback_briefing(target, items, {"used_expanded_window": False})
+        self.assertIn("AI与信息化赋能人社案例", md)
+
+        # 验证企业微信 4096 字节上限安全切分
+        chunks = split_markdown_by_bytes(md * 3, max_bytes=3750)
+        self.assertGreater(len(chunks), 1)
+        for ch in chunks:
+            self.assertLessEqual(len(ch.encode("utf-8")), 3750)
+
+        # 验证飞书卡片结构
+        report = BriefingReport(
+            target_date=target,
+            generated_at=datetime(2026, 12, 29, 8, 0, tzinfo=self.tz),
+            title="全国人社动态与AI赋能早报（2026-12-28）",
+            markdown_content=md,
+            items=items,
+            used_llm=False,
+        )
+        payload = build_feishu_payload(report, archive_url="https://github.com/test/repo", secret="sec123")
+        self.assertEqual(payload["msg_type"], "interactive")
+        self.assertIn("sign", payload)
+        self.assertIn("timestamp", payload)
+
+
+if __name__ == "__main__":
+    unittest.main()

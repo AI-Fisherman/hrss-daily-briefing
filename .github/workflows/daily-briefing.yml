@@ -1,0 +1,96 @@
+name: 每日全国人社与AI赋能早报
+
+on:
+  schedule:
+    # UTC 00:00 = 北京时间 (UTC+8) 每日 08:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "指定统计日期（YYYY-MM-DD，留空默认前一日）"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "演练模式（仅生成并归档，不向机器人发消息）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hrss-daily-briefing
+  cancel-in-progress: false
+
+jobs:
+  collect-and-brief:
+    name: 采集全国人社动态并推送早报
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 配置 Python 3.12 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 采集新闻、生成早报并推送群机器人
+        env:
+          # 大模型 API（任配其一即可；留空自动走免 Key 规则聚合兜底）
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          # 飞书 / 钉钉 / 企业微信机器人（可配置一个或多个）
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          # 可选：增强全网搜索 API
+          BOCHA_API_KEY: ${{ secrets.BOCHA_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.target_date }}" ]; then
+            ARGS="$ARGS --date ${{ inputs.target_date }}"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python -m src.main $ARGS
+
+      - name: 在 Actions 页面输出早报预览
+        if: always()
+        run: |
+          if [ -f reports/latest.md ]; then
+            cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 自动提交归档早报到仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/ data/ docs/ README.md
+          if git diff --cached --quiet; then
+            echo "今日归档内容无变化，跳过提交。"
+          else
+            DATE_LABEL=$(TZ="Asia/Shanghai" date +%Y-%m-%d)
+            git commit -m "chore(briefing): 更新全国人社早报 (${DATE_LABEL})"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
