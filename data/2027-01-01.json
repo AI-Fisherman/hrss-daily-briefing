@@ -1,0 +1,617 @@
+{
+  "target_date": "2027-01-01",
+  "generated_at": "2027-01-02T12:55:01.634711+08:00",
+  "title": "全国人社动态与AI赋能早报（2027-01-01）",
+  "used_llm": true,
+  "llm_provider": "gemini:gemini-helium",
+  "stats": {
+    "configured_official_channels": 58,
+    "raw_collected": 792,
+    "channel_counts": {
+      "google_news": 138,
+      "bing_news": 0,
+      "official_web_index": 176,
+      "official_web": 450,
+      "official_mobile": 28
+    },
+    "primary_window_count": 31,
+    "selected_count": 31,
+    "used_expanded_window": false,
+    "ai_cases_count": 0,
+    "policies_count": 8,
+    "practices_count": 23,
+    "web_official_count": 21,
+    "mobile_official_count": 2,
+    "regions_covered": [
+      "北京市",
+      "南京市",
+      "吉林省",
+      "大连市",
+      "宁波市",
+      "广东省",
+      "广州市",
+      "济南市",
+      "深圳市",
+      "湖北省",
+      "陕西省",
+      "雄安新区",
+      "黑龙江省"
+    ]
+  },
+  "items": [
+    {
+      "title": "2026 养老金没涨，2027 年会补发吗？规则里没这回事|人社部|财政部|退休人员|社会保障卡|养老金|调整通知_新浪新闻",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiUGNfMDFabmpMWTNuOGVRN0NBR0kyZVpNcVZiVzBKVFlnSFNWdFNsQUw4M1M5QUtpY2l5ZnlOUEJnZVF6XzRMNWJrcm5QM0tJWmZwVWZrRFJNbGgySTVISnlWRQ?oc=5",
+      "source": "新浪网",
+      "published_at": "2027-01-01T20:08:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "policies",
+      "score": 57.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社",
+        "社会保障",
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "李强主持召开国务院常务会议 部署“两重”建设有关工作等",
+      "url": "https://hrss.hlj.gov.cn/hrss/c111735/202701/c00_32009892.shtml",
+      "source": "黑龙江省人力资源和社会保障厅",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "新华社北京12月31日电 国务院总理李强12月31日主持召开国务院常务会议，部署“两重”建设有关工作，听取安全生产治本攻坚三年行动收官情况汇报，研究新就业群体参加社会保险有关工作，听取深化供销合作社综合改革情况汇报。 会议指出，要牢牢把握“两重”建设战略定位，加强与“十五五”规划重大工程和“六张网”建设统筹衔接，为推进中国式现代化夯实基础。要优化“两重”建设实施方式，强化部门间统筹协调，完善全链条管理，加快项目建设和资金拨付。要更好发挥“两重”建设带动作用，有效激发民间投资活力，在项目建设中积极吸纳就业、促进居民增收。要统筹推进硬投资和软建设，严格抓好工程质量管理，构建可持续运营和管护机制，不断释放“两重”建设综合效应。 会议指出，要进一步巩固安全生产治本攻坚三年行动成果，接续实施好深化治本攻坚行动。要在问题整治上持续发力，深化违规动火作业等“一件事”全链条治理，持续抓好烟花爆竹、矿山、交通运输、危化品等重点行业专项整治，严格规范外包安全管理，加强混合生产经营场所安全防范，坚决遏制重特大事故发生。要在从严监督上紧盯不放，持续“打非治违”，加强“行刑衔接”，压紧压实各方责任，守牢安全生产",
+      "channel": "official_web",
+      "region": "黑龙江省",
+      "source_type": "web",
+      "category": "policies",
+      "score": 50.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "访谈：职称政策解答",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOXFidzB2NmpTdk0xZVJla3dyRlFtOWNnekdTUF8wNDdIRGw4clBBcGYzVWdDQmJVcW9YQ3BGZmJJbWVEX2lqN1dFcXRYRzVZZmo5aFlKZ1NGNTRsT1dQRUNibnhsRnE3QmpieTJjM3BvOVdBZW9qUTlRMkN4UWVSUjNQdWwxOXZt?oc=5",
+      "source": "广州市人力资源和社会保障局",
+      "published_at": "2027-01-01T00:42:19+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "policies",
+      "score": 45.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "查询条件 补贴的搜索结果",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNblZlSlRyMlRPbWZobVhLUEZZZTdscG9KMXZDRGFaUWROd1U4T2RNYXM2RGlEZHBNbE9ZOXRLVHNvd2FzakdBa2E3dkxOc0ZKQXNUVnQ2U29zR2laaWd2ZHJWSlRlUGNZRjVTMlcyb0dPS0w5LTRUcENkeU00bm9ITGhyZHlULXZMcllONExNa3FFVU1lRDZuQkctV2o0b1FyX3F0ZXJlcmFXYW80dmZEcE5NNDZnNHIwRFB1cjdrRkk?oc=5",
+      "source": "中国就业网",
+      "published_at": "2027-01-01T22:12:05+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "policies",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "河北省市委书记抓基层党建工作述职评议会议在石家庄召开，罗文主持会议并讲话",
+      "url": "https://www.xiongan.gov.cn/20270101/3afa6d6085be44b9a2f3c88abecf47e9/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "罗文在全省市委书记抓基层党建工作述职评议会议上强调 强化大抓基层的鲜明导向 增强基层党组织政治功能和组织功能 2026年12月31日，全省市委书记抓基层党建工作述职评议会议在石家庄召开。省委书记罗文主持会议并讲话。省委副书记、代省长赵辰昕，省政协主席，雄安新区党工委书记、管委会主任张国华，省委副书记、唐山市委书记常斌出席。中央组织部有关部门负责同志到会指导并作点评讲话。 会上，11个设区市党委和雄安新区党工委主要负责同志分别述职。定州、辛集市委，省委省直工委、省委教育工委、省国资委党委、省委非公有制经济组织和社会组织工委、省委金融工委负责同志书面述职。罗文认真听取述职，逐一进行点评。三位基层代表作了现场点评。 罗文指出，2026年，全省各级党组织深入学习贯彻习近平总书记重要讲话和重要指示批示精神，坚持不懈抓基层、强基础、固根本，推进基层党建工作取得新进展。2027年是党和国家政治生活中的重要一年。全省各级各部门要深入学习贯彻习近平党建思想和党的二十届五中全会精神，认真落实省第十一次党代会部署，以更高标准、更大力度、更实举措，推动基层党建工作全面升级加力、提质增效，为奋力开创中国式现代化",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "policies",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "12月临近年末：2026年养老金调整文件还没见到，账户“多出来的钱”更可能来自这件事",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RODJYR05CdzlPSThOMXNYUFZEVlVxSDBxdXZDSGxud0ZSTEdtUGpzZ09WTFhPRTl5a1VZZmNObTd4Zm9jaGhrbjRQd2x4ZlJCRWtrTy1qcjNlYV9GOVV2LQ?oc=5",
+      "source": "搜狐网",
+      "published_at": "2027-01-01T17:32:27+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "policies",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "养老金"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "医疗保障法今起施行！鼓励灵活就业人员参保",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSLTBLdGFXZkJCODRPTjRlTmJLYWxtWklwZE8yWU1YWk1BczRSN3pBNVJmd1VJeWN2b1BlQk1qbkVTeWpkdWYxdGZFTzYxemhSd2FGSlI3czJKakNZc1E?oc=5",
+      "source": "京报网",
+      "published_at": "2027-01-01T11:20:13+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "policies",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "灵活就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "大连最低工资标准上调",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1sRW9oMUhCNDR0eVMzQkFsTkNTeDg1ZU0wM1JNbnhnQ2xDNjhtYk1QckpFaGZ1T09oMzJodVhILTFfZmlIRTgzTFRCaS0?oc=5",
+      "source": "凤凰网",
+      "published_at": "2027-01-01T10:56:06+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "大连市",
+      "source_type": "media",
+      "category": "policies",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "最低工资"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "养老保险 - 吉林省人力资源和社会保障厅",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9zT3BEQU1UeDlmMThqbHU0SkJqZTU0R0JTYzJFZlZ6MktiQmt4ZUNYMXo5VWF4MWZaT3RNTUxLS1RTd2FvbU9ZbzNvOWtEUmVVODZR?oc=5",
+      "source": "吉林省人力资源和社会保障厅",
+      "published_at": "2027-01-01T05:26:57+08:00",
+      "snippet": "养老保险 吉林省人力资源和社会保障厅",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "吉林省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 53.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障",
+        "养老保险"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "赛事动态 - 陕西省人力资源和社会保障厅",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9aeE41Ty05QUk4WGxhYUQwTE1vM3FYVUdPSDFJRlJ0VUZfUjRrYnRjaFM3b1JLcWFtLV9mMkNBZ2hmQUJNVnhLZ0c2d3lrRXhZNkJDX3EtT0EydkVBYU4xTTZaSFU?oc=5",
+      "source": "陕西省人力资源和社会保障厅",
+      "published_at": "2027-01-02T01:40:37+08:00",
+      "snippet": "赛事动态 陕西省人力资源和社会保障厅",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "陕西省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "就业在北京 - 北京市人力资源和社会保障局",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB5SUxiX3NzQjBTRGRvLTdvZkZHNDZpRjR4bzNEUDVKMEt2SDdfeTJQSGpuOFM1bFVoTC1KOExMTFpyQmotZU9QQ2hkVWR1SC1SVkU3aFgxUXJiTnNxNjZ0YVplUzNrWU1jVk1Bb1RNVURhZw?oc=5",
+      "source": "北京市人力资源和社会保障局",
+      "published_at": "2027-01-01T09:59:49+08:00",
+      "snippet": "就业在北京 北京市人力资源和社会保障局",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "北京市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "2.起草说明 - 广东省人力资源和社会保障厅",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUlpqUnp4V2JERHBBWG1OaExMTWQyOFB1emp3dk52TDlSdXpLcDVieHhWVVlQTW5vZ1REV0hCZ3pSMkg3cE5PaDV6SWhfelBPSFZLcHRoLU9lOHNlYS1JY1pac3YtTDFiSGVtdWduWFB1NzlhYXljcXRYS21JTkZvUnNCVlNYM1IwTTVneXVHTmF6dw?oc=5",
+      "source": "广东省人力资源和社会保障局",
+      "published_at": "2027-01-01T09:54:03+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "广东省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "济南市人力资源和社会保障局2026年12月份行政执法结果信息",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRWk2RnRWS00taWYtbjhfSHhVOUtUWUt4TVdnTTM1bkNjVUJtN0VaX1NOY2FRbmhJRWZBeEctTFhkaEhtV1FYSnhoaDFSYkdUX1VBLUZxQlRRSWdWZm9Qdk0xYVhQOHhrTFloQWlJaGg2VVpfN0toc3E2UnZOUzh3TWxUa3NuWncyZHBNeFhLelVheU5q?oc=5",
+      "source": "济南市人力资源和社会保障局",
+      "published_at": "2027-01-01T04:29:30+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "济南市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "深圳市人力资源和社会保障局关于转发深圳市曙光中学2026年12月面向2027年应届毕业生公开招聘教师公告（博士专场）",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE14V0JMWUJXbXJJaFBhY01uRTh3ZWpDY2paYUgzc2lBQlBsckJZVVQ3RzVNN0M5emRUSEtxT2VUV2tEaFc1Uk9xQVZ5R3Y0OHlFOUJrTHJlaDA5RkRsVjN1U3FObU5uYzhNV2t6ZUU1eXFJems?oc=5",
+      "source": "深圳人力资源和社会保障局",
+      "published_at": "2027-01-01T01:23:07+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "深圳市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 48.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "广东省人社网上服务平台",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQXy1LUjdMcmR0OVZ5YmlyRXRrRm5zbnpzZ3V1TVFfd1VDVkNFckZHVmtMQ2tRNzFLUWNBQ01oV2Jqd0RnZW1YU2FDM2Z6aTRLbVNyY1k3UkszblBPbkEyMGk3MW9yaDNGbFp5aFdDaDdFN1VSam44bDBNYTBzWkFHOHZ3cDdXSjQ5SXJRNTgxUHd6ZC1pNENFaDFZdTljLW1iUi1xQw?oc=5",
+      "source": "广东省人社网上服务平台",
+      "published_at": "2027-01-02T06:51:14+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "广东省",
+      "source_type": "web",
+      "category": "practices",
+      "score": 43.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "评比达标表彰",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40UVFPdUpnTk1rYS03R3V5MWFaNXhyampQcjZEMmdPZXJRVUZDSXYyajBLN0Vqa2Vic183Q29HenkyQlJSZmdrRVBoSVFCZ0o3OHVmWg?oc=5",
+      "source": "吉林省人力资源和社会保障厅",
+      "published_at": "2027-01-02T07:00:17+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "P020261204481019670010.docx",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8wRW9MWFJIZDFzNWY0bkFpTURyeWRBZHJZQnpZWHdxeWgwRjJ2VmdSZEFLWHlvTURhdGM5NWtxSTVjWkNaMFlaN1Fjd2hvWDdpSjNjaGE0S2RUME9KaHlYMy1mT296aXU0RFJkLWRrQ1NCNl84MkxqNjFXdlk?oc=5",
+      "source": "吉林省人力资源和社会保障厅",
+      "published_at": "2027-01-01T23:28:35+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "非税收入征缴情况表",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBiZmdVUGFScU1RdHVlRTJjcjlVeFNzMlJtWTRjeGlneDBHdFJ3UWFlN29OQlY0LWwyUFVaNnFtMl96RUs4aWRzSlZ4b1B6cGJqUS00ZTFBRkttNDlscVp4eTYzemd0N2d1QUVVeA?oc=5",
+      "source": "广州市人力资源和社会保障局",
+      "published_at": "2027-01-01T18:36:51+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "南京市卫生健康委员会所属部分事业单位2026年公开招聘高层次人才拟聘用人员名单（三）",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONzJTamlJaXJFMFhyX0N5S1BzODlOcVc3amNnOFFpSllrZlZkT0VPV1QyTWpaSnluLVJWT0hPR3pQNUZ2alc4akFocE4tVWJZdkxOSG9oYW9rbTJUMmJlSmRpMTN0dWVPdGk1OGt2Qy1jc1hkVlgzSGsyQ3htWmVpbQ?oc=5",
+      "source": "南京市人力资源和社会保障局",
+      "published_at": "2027-01-01T17:59:04+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "南京市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 40.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人力资源和社会保障",
+        "社会保障"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "人社部披露“福万家”“颐享养老”“银龄康养”等三款养老APP下载骗局",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNjNiakhhVGxJMHB6SnlIZTJ6SUJVamhXX19ZLW1lbnkxbTA4bEZvV3d4dGZSNi1PWmppdXJvYmszTTRhQ0JDR2ozd25qa09yVlM5dzV6M0psYlo5Nk1OWHVacTREVlFBQi1HQ25nMDVwdWVUeEJkWDNXTTNyQWtmRFFqRnNjdnc4ak55NkFJcHV4dndoU0FZMWk1dXkxbXRh?oc=5",
+      "source": "搜狐网",
+      "published_at": "2027-01-01T11:10:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_mobile",
+      "region": "",
+      "source_type": "mobile",
+      "category": "practices",
+      "score": 39.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "免费抽奖领福利！湖北人社祝大家元旦快乐",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE02N2lPNER2LXI0S19JaWQxQ3prVGFIZndNalNpbTY0TkJVUTlRU2w2c3dSNnhod1E2WDNVR1hNMi1fMGRuOWhUaFhaeTI?oc=5",
+      "source": "凤凰网",
+      "published_at": "2027-01-01T08:57:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_mobile",
+      "region": "湖北省",
+      "source_type": "mobile",
+      "category": "practices",
+      "score": 39.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "2026年度广州市专业技术人员继续教育专业科目办班计划备案表",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5BVkUzemYtNVNSMS15LU5yeEdkZmU2NEpyTWtwYTJ5YkNyZVRGS2p4WWV5Z2dEMDdsdlpDWkZVYndYLXhLQWZ6bWJIZ3lWUVhwbFdJTzFBMzNLazhCX0F4VzYtSFc4aDZseEFLaw?oc=5",
+      "source": "人社通",
+      "published_at": "2027-01-01T16:14:32+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web_index",
+      "region": "广州市",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "罗文在雄安新区走访慰问一线工作者",
+      "url": "https://www.xiongan.gov.cn/20270101/6dc6f286eeeb41a082d3896ff291982d/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "罗文在河北省委政法委省法院省检察院省公安厅调研走访",
+      "url": "https://www.xiongan.gov.cn/20270101/a8389c62e5f74b56a5c5db724bff0349/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "一城生长 满目向新！“未来之城”启新程",
+      "url": "https://www.xiongan.gov.cn/20270101/6c6497bf230c433b871f33b6f1321ea8/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "雄言：新时代 看雄安",
+      "url": "https://www.xiongan.gov.cn/20270101/7e5a118fd9bf43a59e7c6c2335c1d8d2/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "原来你是这YOUNG的雄安！",
+      "url": "https://www.xiongan.gov.cn/20270101/4df63c24e07f40e392a4b958dd12318c/c.html",
+      "source": "雄安新区公共服务局（人社板块）",
+      "published_at": "2027-01-01T12:00:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "official_web",
+      "region": "雄安新区",
+      "source_type": "web",
+      "category": "practices",
+      "score": 35.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "人社"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "市人力社保局相关负责人谈稳就业:宁波稳就业劲往哪里使-新闻中心",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96THRRZHJrX3ZxTmlXb1RjTldkWmVIZHBsNGpIWmUxMnpuMzRrZnZWMmRSc2xtODQyNTJ1UVFkNTA2aE1XZ1d5NGZTZElUUUN0SDFhTnl2dVVacnFQOW1TQldZczhraDJr?oc=5",
+      "source": "中国宁波网",
+      "published_at": "2027-01-02T07:02:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "宁波市",
+      "source_type": "media",
+      "category": "practices",
+      "score": 28.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保",
+        "稳就业"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "社保缴费有变！2027年1月1日起执行！",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE40bGQzYU5DbHc3MGZOYUJOSlhXTTlBNkJESldiSm0xcjRwTm9qXzNDaDFOLWlub3hKUnl2YWlZUUotVnp5Ujk0amtoYVdGckpjZ0tN?oc=5",
+      "source": "搜狐网",
+      "published_at": "2027-01-02T01:04:19+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "一条欠薪线索，牵出“有证无保”隐患",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiTDRUTFg4TWYwNEFfczBfQUE1a3hmaThISXMyZGt5Y2Ffb1FNLTVUcWRIRDZzOWJKWnVKbTdNYXpUZjYyYWwtYmZvMHIxc1VHNWxzM0VPS3VYa1AxaFFzN1ExSQ?oc=5",
+      "source": "www.jcrb.com",
+      "published_at": "2027-01-01T09:32:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "欠薪"
+      ],
+      "is_expanded_window": false
+    },
+    {
+      "title": "中国强调落实就业优先战略 扩大新就业群体社保覆盖面",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84SkZmSF9oNmNoa3RTRWJrT3lwcXIySE9leWJOblF0WlBXY2F1c1pla0IwZTJRMzRWY1IzcXBPWkNBRnVjbngyYWx2d3ctZFFvb01odGNfZERvU2lva0xTcVdoWGlJWDlr?oc=5",
+      "source": "早晨报",
+      "published_at": "2027-01-01T08:40:00+08:00",
+      "snippet": "",
+      "content_excerpt": "",
+      "channel": "google_news",
+      "region": "",
+      "source_type": "media",
+      "category": "practices",
+      "score": 23.0,
+      "matched_ai_terms": [],
+      "matched_domain_terms": [
+        "社保"
+      ],
+      "is_expanded_window": false
+    }
+  ]
+}
